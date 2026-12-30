@@ -38,10 +38,19 @@ computed from the supplied records.
 
 The archive preserves benchmark measurements and source fingerprints. Machine
 names and local paths have been removed. The B1 replay files contain trials
-with algorithmically generated input token IDs. No original production traces,
+with synthetic input IDs, generated output token IDs and timing samples.
+No original production traces,
 request logs, model weights or full generation archives are included. The run
 summaries alone cannot establish per-request SLO attainment, reconstruct the
 historical Git trees or replace a fresh GPU run.
+
+The four B1 manifests record the Round 6 measurement source digest
+`a7da569b…`. Subsequent engine changes for Round 7 and removal of internal
+comments changed the source files. This release has its own digest
+`00a94f2f…`. The CPU suite checks the four manifests against the historical
+value and the current engine and harness against the release value. A new
+run must use a fresh output directory. These checks do not establish that
+the released code is byte-identical to the historical measurement code.
 
 ## Run the CPU tests and regenerate plots
 

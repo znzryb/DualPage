@@ -191,8 +191,15 @@ def test_cli_dry_run_no_side_effects_and_mismatch_guards(tmp_path: Path, capsys:
 
 
 def test_b1_disjoint_8k_strict_command_and_source_digest_unchanged(tmp_path: Path) -> None:
-    # Verify src/dualpage/ and B-1 harness files were NOT altered
-    assert b1.source_digest() == EXPECTED_B1_SOURCE_SHA256
+    # Pin the archived Round 6 measurements separately from the current engine.
+    root = ROOT / "results/round6_remediation"
+    for folder in ("g4/b1_replay/shared", "g4/b1_replay/disjoint", "l4/b1_replay",
+                   "symmetry_backfill/g4/g4_b1_disjoint_8k"):
+        manifest = json.loads((root / folder / "b1_manifest.json").read_text())
+        assert manifest["source_sha256"] == EXPECTED_B1_SOURCE_SHA256
+
+    # Frozen digest of the 17 engine and harness files in this release.
+    assert b1.source_digest() == "00a94f2f1357cbeb8316873548b4e4a27c91bdfbea2d83ba3a06bb988d36b196"
 
     cmd = bf.build_b1_disjoint_8k_command(
         backends=bf.B1_DISJOINT_8K_BACKENDS,
