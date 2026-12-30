@@ -87,7 +87,7 @@ RUN python3 -m pip install --upgrade pip setuptools wheel \
     && rm -f /tmp/requirements-artifact.txt
 
 # Copy DualPage repository payload (honoring artifact/Dockerfile.dockerignore)
-COPY README.md /workspace/dualpage/
+COPY README.md LICENSE /workspace/dualpage/
 COPY src/ /workspace/dualpage/src/
 COPY tests/ /workspace/dualpage/tests/
 COPY experiments/ /workspace/dualpage/experiments/
@@ -174,7 +174,7 @@ RUN /opt/dualpage-venv/bin/python -m pip install \
     && rm -f /tmp/requirements-artifact.txt
 
 # Copy DualPage repository payload
-COPY README.md /workspace/dualpage/
+COPY README.md LICENSE /workspace/dualpage/
 COPY src/ /workspace/dualpage/src/
 COPY tests/ /workspace/dualpage/tests/
 COPY experiments/ /workspace/dualpage/experiments/

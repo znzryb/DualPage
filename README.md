@@ -133,3 +133,10 @@ python3 experiments/eval_contract_r7.py --stage full_matrix \
 
 The full validator needs both the run summaries and the request-level files
 written by the runner. Use `--resume` with the runner to continue a partial run.
+
+## License
+
+The original DualPage code, including the serving engine, Triton kernels, tests
+and experiment scripts, is licensed under the [Apache License 2.0](LICENSE).
+This license does not cover the paper or benchmark data. Third-party software,
+model weights and workload traces remain subject to their respective terms.
