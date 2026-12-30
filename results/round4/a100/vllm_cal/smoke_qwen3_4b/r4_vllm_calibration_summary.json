@@ -1,0 +1,189 @@
+{
+  "schema_version": "dualpage_r4_vllm_static_calibration_v1",
+  "timestamp_utc": "2026-12-26T04:39:29.580346+00:00",
+  "mode": "smoke",
+  "models": [
+    "Qwen/Qwen3-4B"
+  ],
+  "exec_modes": [
+    "eager",
+    "cuda_graph"
+  ],
+  "gen_len": 16,
+  "trials": 2,
+  "run_metadata": {
+    "timestamp_utc": "2026-12-26T04:36:28.604041+00:00",
+    "hostname": "omitted",
+    "git_commit": "unknown",
+    "python_version": "3.13.18",
+    "pytorch_version": "2.14.0+cu130",
+    "cuda_runtime_version": "13.0",
+    "nvcc_version": "Cuda compilation tools, release 13.0, V13.0.88",
+    "triton_version": "3.8.0",
+    "driver_version": "580.82.07",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "compute_capability": "8.0",
+    "vram_gib": 39.494,
+    "sm_count": 108,
+    "peak_bw_gbs_ref": 1555.0,
+    "container_capabilities": {
+      "cap_eff_hex": "00000000a82c25fb",
+      "cap_prm_hex": "00000000a82c25fb",
+      "cap_bnd_hex": "00000000a82c25fb",
+      "no_new_privs": 0,
+      "has_cap_sys_admin": true
+    },
+    "nvidia_driver_params": {
+      "rm_profiling_admin_only": 1
+    },
+    "serving_engines": {
+      "vllm": {
+        "installed": true,
+        "version": "0.36.0"
+      },
+      "sglang": {
+        "installed": false,
+        "version": "not_installed",
+        "import_error": "ModuleNotFoundError(\"No module named 'sglang'\")"
+      },
+      "transformers": {
+        "installed": true,
+        "version": "5.24.1"
+      }
+    }
+  },
+  "calibration_summary": {
+    "n_pairs": 4,
+    "n_both_collected": 4,
+    "vllm_tok_s_ratio_summary": {
+      "count": 4,
+      "geomean": 1.9234,
+      "median": 1.9385,
+      "min": 1.5893,
+      "max": 2.33
+    },
+    "vllm_tpot_ratio_summary": {
+      "count": 4,
+      "geomean": 0.5189,
+      "median": 0.5222,
+      "min": 0.4292,
+      "max": 0.6292
+    },
+    "vllm_vram_ratio_summary": {
+      "count": 4,
+      "geomean": 3.3101,
+      "median": 3.3179,
+      "min": 3.0593,
+      "max": 3.5818
+    },
+    "sglang_tok_s_ratio_summary": {
+      "count": 0,
+      "geomean": null,
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "pairs": [
+      {
+        "upstream_engine": "vllm",
+        "dp_backend": "static_qwen3",
+        "model": "Qwen/Qwen3-4B",
+        "exec_mode": "eager",
+        "prompt_len": 4096,
+        "batch_size": 1,
+        "gen_len": 16,
+        "both_collected": true,
+        "upstream_status": "collected",
+        "dp_status": "collected",
+        "upstream_decode_tok_s": 27.931,
+        "dp_decode_tok_s": 16.527,
+        "vllm_to_dp_tok_s_ratio": 1.69,
+        "upstream_tpot_ms": 35.83252,
+        "dp_tpot_ms": 61.03288,
+        "vllm_to_dp_tpot_ratio": 0.5871,
+        "vllm_to_dp_e2e_tok_s_ratio": 1.6237,
+        "upstream_peak_vram_mb": 34935.0,
+        "dp_peak_vram_mb": 9848.17,
+        "vllm_to_dp_vram_ratio": 3.5474,
+        "token_hash_match_rate": 0.0
+      },
+      {
+        "upstream_engine": "vllm",
+        "dp_backend": "static_qwen3",
+        "model": "Qwen/Qwen3-4B",
+        "exec_mode": "eager",
+        "prompt_len": 4096,
+        "batch_size": 4,
+        "gen_len": 16,
+        "both_collected": true,
+        "upstream_status": "collected",
+        "dp_status": "collected",
+        "upstream_decode_tok_s": 109.716,
+        "dp_decode_tok_s": 69.036,
+        "vllm_to_dp_tok_s_ratio": 1.5893,
+        "upstream_tpot_ms": 36.45772,
+        "dp_tpot_ms": 57.94165,
+        "vllm_to_dp_tpot_ratio": 0.6292,
+        "vllm_to_dp_e2e_tok_s_ratio": 1.4616,
+        "upstream_peak_vram_mb": 35519.0,
+        "dp_peak_vram_mb": 11610.3,
+        "vllm_to_dp_vram_ratio": 3.0593,
+        "token_hash_match_rate": 0.25
+      },
+      {
+        "upstream_engine": "vllm",
+        "dp_backend": "static_qwen3",
+        "model": "Qwen/Qwen3-4B",
+        "exec_mode": "cuda_graph",
+        "prompt_len": 4096,
+        "batch_size": 1,
+        "gen_len": 16,
+        "both_collected": true,
+        "upstream_status": "collected",
+        "dp_status": "collected",
+        "upstream_decode_tok_s": 115.083,
+        "dp_decode_tok_s": 49.392,
+        "vllm_to_dp_tok_s_ratio": 2.33,
+        "upstream_tpot_ms": 8.68945,
+        "dp_tpot_ms": 20.24754,
+        "vllm_to_dp_tpot_ratio": 0.4292,
+        "vllm_to_dp_e2e_tok_s_ratio": 1.8084,
+        "upstream_peak_vram_mb": 35332.0,
+        "dp_peak_vram_mb": 9864.29,
+        "vllm_to_dp_vram_ratio": 3.5818,
+        "token_hash_match_rate": 0.0
+      },
+      {
+        "upstream_engine": "vllm",
+        "dp_backend": "static_qwen3",
+        "model": "Qwen/Qwen3-4B",
+        "exec_mode": "cuda_graph",
+        "prompt_len": 4096,
+        "batch_size": 4,
+        "gen_len": 16,
+        "both_collected": true,
+        "upstream_status": "collected",
+        "dp_status": "collected",
+        "upstream_decode_tok_s": 360.334,
+        "dp_decode_tok_s": 164.769,
+        "vllm_to_dp_tok_s_ratio": 2.1869,
+        "upstream_tpot_ms": 11.10394,
+        "dp_tpot_ms": 24.27734,
+        "vllm_to_dp_tpot_ratio": 0.4574,
+        "vllm_to_dp_e2e_tok_s_ratio": 1.5528,
+        "upstream_peak_vram_mb": 35942.0,
+        "dp_peak_vram_mb": 11637.23,
+        "vllm_to_dp_vram_ratio": 3.0885,
+        "token_hash_match_rate": 0.5
+      }
+    ]
+  },
+  "qc_compliance": {
+    "passed": true,
+    "record_count": 9,
+    "modes_present": [
+      "clean_timing"
+    ],
+    "violations": {}
+  }
+}

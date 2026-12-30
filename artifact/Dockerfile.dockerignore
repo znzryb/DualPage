@@ -1,0 +1,37 @@
+# BuildKit per-Dockerfile ignore file (auto-applied when running
+# `docker build -f artifact/Dockerfile .` from the project root).
+
+.git/
+.gitignore
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+paper/out/
+docs/report/out/
+**/out/
+
+results/round2/ops/
+**/ops_logs/
+artifact/outputs/
+artifact/hf_cache/
+*.log
+*.tmp
+
+papers/
+docs/DualPage-*.pdf
+paper/DualPage_*.pdf

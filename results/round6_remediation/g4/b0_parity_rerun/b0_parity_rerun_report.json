@@ -1,0 +1,97 @@
+{
+  "schema_version": "dualpage_r6_option_b_v2_1",
+  "timestamp_utc": "2026-12-27T21:57:04.602533+00:00",
+  "audit_len": 4096,
+  "chunk_size": 1024,
+  "gen_steps": 16,
+  "diagnosis": "reference_precision_mismatch_and_free_gen_cascade",
+  "gate_decision": "PASS_PROCEED_TO_B0",
+  "suspected_locations_checked": [
+    "experiments/r4_multifamily_ttt_quality.py:1813 (_greedy_generate free autoregressive cascade)",
+    "src/dualpage/reference.py:193 (BF16 v_chunk target projection cast)",
+    "src/dualpage/reference.py:230 (fp32_oracle FP32 W_0 GEMM vs BF16 W_0 GEMM)"
+  ],
+  "comparisons": {
+    "dualpage_vs_pllm_fp32": {
+      "pair": "dualpage_vs_pllm_fp32",
+      "prefill_last_logit_stats": {
+        "max_abs_err": 0.15625,
+        "mean_abs_err": 0.035035,
+        "max_rel_err": 0.007911,
+        "cosine_sim": 0.99998
+      },
+      "teacher_forced_steps": 16,
+      "teacher_forced_top1_match_rate": 1.0,
+      "teacher_forced_max_logit_diff": 0.625,
+      "teacher_forced_mean_logit_cosine": 0.999922,
+      "free_gen_steps": 16,
+      "free_gen_token_match_rate": 0.1875,
+      "free_gen_first_divergence_step": 1,
+      "free_gen_margin_at_div": 0.0,
+      "max_layer_rel_l2": 0.0,
+      "layer_trace": []
+    },
+    "dualpage_vs_official_seq": {
+      "pair": "dualpage_vs_official_seq",
+      "prefill_last_logit_stats": {
+        "max_abs_err": 0.1875,
+        "mean_abs_err": 0.042108,
+        "max_rel_err": 0.009494,
+        "cosine_sim": 0.99999
+      },
+      "teacher_forced_steps": 16,
+      "teacher_forced_top1_match_rate": 1.0,
+      "teacher_forced_max_logit_diff": 2.1875,
+      "teacher_forced_mean_logit_cosine": 0.998715,
+      "free_gen_steps": 16,
+      "free_gen_token_match_rate": 1.0,
+      "free_gen_first_divergence_step": null,
+      "free_gen_margin_at_div": null,
+      "max_layer_rel_l2": 0.0,
+      "layer_trace": []
+    },
+    "dualpage_vs_official_seq_bf16": {
+      "pair": "dualpage_vs_official_seq_bf16",
+      "prefill_last_logit_stats": {
+        "max_abs_err": 0.125,
+        "mean_abs_err": 0.027056,
+        "max_rel_err": 0.006329,
+        "cosine_sim": 0.999981
+      },
+      "teacher_forced_steps": 16,
+      "teacher_forced_top1_match_rate": 1.0,
+      "teacher_forced_max_logit_diff": 1.40625,
+      "teacher_forced_mean_logit_cosine": 0.999741,
+      "free_gen_steps": 16,
+      "free_gen_token_match_rate": 0.1875,
+      "free_gen_first_divergence_step": 1,
+      "free_gen_margin_at_div": 0.0,
+      "max_layer_rel_l2": 0.0,
+      "layer_trace": []
+    },
+    "pllm_fp32_vs_official_seq": {
+      "pair": "pllm_fp32_vs_official_seq",
+      "prefill_last_logit_stats": {
+        "max_abs_err": 0.1875,
+        "mean_abs_err": 0.074094,
+        "max_rel_err": 0.009494,
+        "cosine_sim": 0.999981
+      },
+      "teacher_forced_steps": 16,
+      "teacher_forced_top1_match_rate": 1.0,
+      "teacher_forced_max_logit_diff": 1.6875,
+      "teacher_forced_mean_logit_cosine": 0.999134,
+      "free_gen_steps": 16,
+      "free_gen_token_match_rate": 0.1875,
+      "free_gen_first_divergence_step": 1,
+      "free_gen_margin_at_div": 0.125,
+      "max_layer_rel_l2": 0.0,
+      "layer_trace": []
+    }
+  },
+  "n_spills": 0,
+  "stage": "b0_parity_rerun",
+  "gpu_tag": "g4",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "model": "zhongweixie/inplace-ttt-qwen3-4b-64k-ttt"
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": "dualpage_r6_option_b_v2_1",
+  "timestamp_utc": "2026-12-27T14:07:43.268280+00:00",
+  "audit_len": 4096,
+  "chunk_size": 1024,
+  "gen_steps": 16,
+  "diagnosis": "reference_precision_mismatch_and_free_gen_cascade",
+  "gate_decision": "PASS_PROCEED_TO_B0",
+  "suspected_locations_checked": [
+    "experiments/r4_multifamily_ttt_quality.py:1813 (_greedy_generate free autoregressive cascade)",
+    "src/dualpage/reference.py:193 (BF16 v_chunk target projection cast)",
+    "src/dualpage/reference.py:230 (fp32_oracle FP32 W_0 GEMM vs BF16 W_0 GEMM)"
+  ],
+  "comparisons": {
+    "dualpage_vs_pllm_fp32": {
+      "pair": "dualpage_vs_pllm_fp32",
+      "prefill_last_logit_stats": {
+        "max_abs_err": 0.25,
+        "mean_abs_err": 0.085802,
+        "max_rel_err": 0.012658,
+        "cosine_sim": 0.999987
+      },
+      "teacher_forced_steps": 16,
+      "teacher_forced_top1_match_rate": 1.0,
+      "teacher_forced_max_logit_diff": 0.3125,
+      "teacher_forced_mean_logit_cosine": 0.999965,
+      "free_gen_steps": 16,
+      "free_gen_token_match_rate": 1.0,
+      "free_gen_first_divergence_step": null,
+      "free_gen_margin_at_div": null,
+      "max_layer_rel_l2": 0.0,
+      "layer_trace": []
+    },
+    "dualpage_vs_official_seq": {
+      "pair": "dualpage_vs_official_seq",
+      "prefill_last_logit_stats": {
+        "max_abs_err": 0.1875,
+        "mean_abs_err": 0.046551,
+        "max_rel_err": 0.009494,
+        "cosine_sim": 0.99999
+      },
+      "teacher_forced_steps": 16,
+      "teacher_forced_top1_match_rate": 1.0,
+      "teacher_forced_max_logit_diff": 8.1875,
+      "teacher_forced_mean_logit_cosine": 0.998467,
+      "free_gen_steps": 16,
+      "free_gen_token_match_rate": 0.1875,
+      "free_gen_first_divergence_step": 1,
+      "free_gen_margin_at_div": 0.125,
+      "max_layer_rel_l2": 0.0,
+      "layer_trace": []
+    },
+    "dualpage_vs_official_seq_bf16": {
+      "pair": "dualpage_vs_official_seq_bf16",
+      "prefill_last_logit_stats": {
+        "max_abs_err": 0.1875,
+        "mean_abs_err": 0.050828,
+        "max_rel_err": 0.009494,
+        "cosine_sim": 0.999989
+      },
+      "teacher_forced_steps": 16,
+      "teacher_forced_top1_match_rate": 1.0,
+      "teacher_forced_max_logit_diff": 2.21875,
+      "teacher_forced_mean_logit_cosine": 0.998952,
+      "free_gen_steps": 16,
+      "free_gen_token_match_rate": 1.0,
+      "free_gen_first_divergence_step": null,
+      "free_gen_margin_at_div": null,
+      "max_layer_rel_l2": 0.0,
+      "layer_trace": []
+    },
+    "pllm_fp32_vs_official_seq": {
+      "pair": "pllm_fp32_vs_official_seq",
+      "prefill_last_logit_stats": {
+        "max_abs_err": 0.1875,
+        "mean_abs_err": 0.042041,
+        "max_rel_err": 0.009494,
+        "cosine_sim": 0.999986
+      },
+      "teacher_forced_steps": 16,
+      "teacher_forced_top1_match_rate": 1.0,
+      "teacher_forced_max_logit_diff": 8.1875,
+      "teacher_forced_mean_logit_cosine": 0.998478,
+      "free_gen_steps": 16,
+      "free_gen_token_match_rate": 0.1875,
+      "free_gen_first_divergence_step": 1,
+      "free_gen_margin_at_div": 0.125,
+      "max_layer_rel_l2": 0.0,
+      "layer_trace": []
+    }
+  },
+  "n_spills": 0,
+  "gpu_tag": "l4",
+  "gpu_name": "NVIDIA L4",
+  "model": "zhongweixie/inplace-ttt-qwen3-4b-64k-ttt",
+  "synthetic": false
+}

@@ -1,0 +1,278 @@
+{
+  "schema_version": "dualpage_r4_hw_probe_v1",
+  "timestamp_utc": "2026-12-26T02:41:54.307015+00:00",
+  "run_metadata": {
+    "timestamp_utc": "2026-12-26T02:40:44.301682+00:00",
+    "hostname": "omitted",
+    "git_commit": "unknown",
+    "python_version": "3.13.18",
+    "pytorch_version": "2.14.1+cu130",
+    "cuda_runtime_version": "13.0",
+    "nvcc_version": "Cuda compilation tools, release 13.0, V13.0.88",
+    "triton_version": "3.8.0",
+    "driver_version": "580.82.07",
+    "gpu_name": "NVIDIA L4",
+    "compute_capability": "8.9",
+    "vram_gib": 22.034,
+    "sm_count": 58,
+    "peak_bw_gbs_ref": 300.0,
+    "container_capabilities": {
+      "cap_eff_hex": "00000000a82c25fb",
+      "cap_prm_hex": "00000000a82c25fb",
+      "cap_bnd_hex": "00000000a82c25fb",
+      "no_new_privs": 0,
+      "has_cap_sys_admin": true
+    },
+    "nvidia_driver_params": {
+      "rm_profiling_admin_only": 1
+    }
+  },
+  "workload_config": {
+    "kernel": "flash_dual_ttt",
+    "batch_size": 4,
+    "num_pages": 4,
+    "chunk_size": 1024,
+    "private_tokens": 4096,
+    "d_ff": 9728,
+    "d_model": 2560,
+    "split_t": 64,
+    "dtype": "bfloat16",
+    "out_dtype": "float32",
+    "cuda_graph_captured": true,
+    "cuda_graph_sync_error": null,
+    "kernel_telemetry": {
+      "triton_available": true,
+      "cuda_available": true,
+      "kernels": {
+        "flash_dual_ttt_split": {
+          "backend": "triton_cuda",
+          "n_regs": 71,
+          "n_spills": 0,
+          "shared_bytes": 2048,
+          "num_warps": 4,
+          "num_stages": 3,
+          "D_FF": 9728,
+          "D_MODEL": 2560,
+          "CHUNK_SIZE": 1024,
+          "SUBPAGES_PER_CHUNK": 1,
+          "USE_SLOT_ETA": false,
+          "S_SPLIT": 64,
+          "BLOCK_T": 8,
+          "BLOCK_K": 512,
+          "BLOCK_V": 256
+        },
+        "flash_dual_ttt_reduce": {
+          "backend": "triton_cuda",
+          "n_regs": 18,
+          "n_spills": 0,
+          "shared_bytes": 0,
+          "num_warps": 4,
+          "num_stages": 3,
+          "D_MODEL": 2560,
+          "S_SPLIT": 64,
+          "BLOCK_V": 256
+        }
+      }
+    }
+  },
+  "go_no_go_matrix": {
+    "clean_timing_eager": {
+      "present": true,
+      "status": "collected",
+      "error_code": null,
+      "measurement_mode": "clean_timing",
+      "metrics": {
+        "mean_ms": 1.60395,
+        "median_ms": 1.60099,
+        "p95_ms": 1.62918,
+        "min_ms": 1.58819,
+        "max_ms": 1.66605,
+        "iters": 50,
+        "warmup": 10
+      }
+    },
+    "clean_timing_cuda_graph": {
+      "present": true,
+      "status": "collected",
+      "error_code": null,
+      "measurement_mode": "clean_timing",
+      "metrics": {
+        "mean_ms": 2.98901,
+        "median_ms": 2.98803,
+        "p95_ms": 2.99418,
+        "min_ms": 2.98496,
+        "max_ms": 3.01056,
+        "iters": 50,
+        "warmup": 10
+      }
+    },
+    "ncu_targeted_metrics": {
+      "present": true,
+      "status": "collected",
+      "error_code": null,
+      "measurement_mode": "hw_counter",
+      "metrics": {
+        "dram__bytes.sum": 463613952.0,
+        "lts__t_sector_hit_rate.pct": 9.975,
+        "sm__warps_active.avg.pct_of_peak_sustained_active": 22.455,
+        "dram_throughput_pct_peak": null,
+        "sm_throughput_pct_peak": null,
+        "gpu__time_duration.sum": null,
+        "ncu_numeric_metric_count": 6
+      }
+    },
+    "ncu_section_set": {
+      "present": true,
+      "status": "collected",
+      "error_code": null,
+      "measurement_mode": "hw_counter",
+      "metrics": {
+        "dram__bytes.sum": null,
+        "lts__t_sector_hit_rate.pct": null,
+        "sm__warps_active.avg.pct_of_peak_sustained_active": null,
+        "dram_throughput_pct_peak": null,
+        "sm_throughput_pct_peak": null,
+        "gpu__time_duration.sum": null,
+        "ncu_numeric_metric_count": 40
+      }
+    },
+    "ncu_cuda_graph": {
+      "present": true,
+      "status": "collected",
+      "error_code": null,
+      "measurement_mode": "hw_counter",
+      "metrics": {
+        "dram__bytes.sum": 928692352.0,
+        "lts__t_sector_hit_rate.pct": 9.965,
+        "sm__warps_active.avg.pct_of_peak_sustained_active": 22.455,
+        "dram_throughput_pct_peak": null,
+        "sm_throughput_pct_peak": null,
+        "gpu__time_duration.sum": null,
+        "ncu_numeric_metric_count": 12
+      }
+    },
+    "proton_cupti_eager": {
+      "present": true,
+      "status": "collected",
+      "error_code": null,
+      "measurement_mode": "hw_counter",
+      "metrics": {
+        "proton_kernel_count": 2,
+        "proton_dualpage_kernel_count": 2,
+        "proton_total_kernel_ns": 97293338.0
+      }
+    },
+    "proton_cupti_cuda_graph": {
+      "present": true,
+      "status": "collected",
+      "error_code": null,
+      "measurement_mode": "hw_counter",
+      "metrics": {
+        "proton_kernel_count": 2,
+        "proton_dualpage_kernel_count": 2,
+        "proton_total_kernel_ns": 194659736.0
+      }
+    },
+    "proton_instrumentation": {
+      "present": true,
+      "status": "not_collected",
+      "error_code": "PROTON_NO_METRICS",
+      "measurement_mode": "hw_counter",
+      "metrics": {
+        "proton_kernel_count": null,
+        "proton_total_kernel_ns": null
+      }
+    },
+    "proton_pcsampling": {
+      "present": true,
+      "status": "collected",
+      "error_code": null,
+      "measurement_mode": "hw_counter",
+      "metrics": {
+        "proton_kernel_count": 2,
+        "proton_total_kernel_ns": 14981433.0,
+        "proton_pcsampling_samples": 6696152.0
+      }
+    },
+    "nsys_kernel_trace": {
+      "present": true,
+      "status": "collected",
+      "error_code": null,
+      "measurement_mode": "hw_counter",
+      "metrics": {
+        "nsys_kernel_count": 12
+      }
+    },
+    "nsys_gpu_metrics": {
+      "present": true,
+      "status": "not_collected",
+      "error_code": "NSYS_GPU_METRICS_STATS_EXIT_0",
+      "measurement_mode": "hw_counter",
+      "metrics": {
+        "nsys_gpu_metrics_collected": null
+      }
+    },
+    "torch_profiler_cupti": {
+      "present": true,
+      "status": "collected",
+      "error_code": null,
+      "measurement_mode": "hw_counter",
+      "metrics": {
+        "torch_profiler_cuda_kernel_count": 2,
+        "torch_profiler_dualpage_kernel_count": 2,
+        "torch_profiler_total_cuda_us": 111914.135
+      }
+    },
+    "nvml_active_burst": {
+      "present": true,
+      "status": "collected",
+      "error_code": null,
+      "measurement_mode": "hw_counter",
+      "metrics": {
+        "power_w_median": 53.466,
+        "power_w_max": 73.47,
+        "sm_util_pct_median": 100.0,
+        "sm_util_pct_max": 100.0,
+        "mem_util_pct_median": 100.0,
+        "graphics_clock_mhz_median": 1890.0,
+        "memory_clock_mhz_median": 6251.0,
+        "temperature_c_max": 55.0,
+        "vram_used_mib_max": 1458.88
+      }
+    },
+    "nvml_clock_lock": {
+      "present": true,
+      "status": "collected",
+      "error_code": null,
+      "measurement_mode": "hw_counter",
+      "metrics": {
+        "clock_lock_permitted": true
+      }
+    }
+  },
+  "overhead_ratios": {
+    "proton_cupti_eager_inflation_ratio": 1.1007,
+    "proton_cupti_cuda_graph_inflation_ratio": 1.0929,
+    "torch_profiler_eager_inflation_ratio": 1.1117,
+    "torch_profiler_cuda_graph_inflation_ratio": 1.0915
+  },
+  "available_hw_paths": [
+    "ncu",
+    "triton_proton_cupti",
+    "triton_proton_pcsampling",
+    "nsys_cupti_trace",
+    "torch_profiler_cupti",
+    "nvml_telemetry"
+  ],
+  "recommended_r4_action": "FULL_HW_COUNTERS_AVAILABLE: ncu hardware counters collected on this GPU/container. Proceed with ncu for kernel DRAM/L2/occupancy + clean_timing decoupled passes.",
+  "qc_compliance": {
+    "passed": true,
+    "record_count": 15,
+    "modes_present": [
+      "analytic_bound",
+      "clean_timing",
+      "hw_counter"
+    ],
+    "violations": {}
+  }
+}

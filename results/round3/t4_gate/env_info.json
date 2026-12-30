@@ -1,0 +1,17 @@
+{
+  "gpu_name": "Tesla T4",
+  "vram_gb": 14.563,
+  "sm_count": 40,
+  "cc": "7.5",
+  "torch": "2.14.1+cu130",
+  "triton": "3.8.0",
+  "transformers": "5.24.1",
+  "cuda": "13.0",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "ninja": "/usr/bin/ninja",
+  "disk_free_gb": 235.51,
+  "git_commit": "108651b",
+  "cu_per_hr": 1.32,
+  "endpoint": "gpu-t4-s-usw1b3-31zbnoy6l30xg",
+  "region": "us-west1"
+}

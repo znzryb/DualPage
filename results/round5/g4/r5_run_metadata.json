@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "2026-12-27T02:23:35.919568+00:00",
+  "git_commit": "unknown",
+  "python_version": "3.13.18",
+  "torch_version": "2.14.1+cu130",
+  "cuda_available": true,
+  "triton_version": "3.8.0",
+  "transformers_version": "5.24.1",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "gpu_sm_count": 188,
+  "gpu_vram_gb": 94.97,
+  "gpu_compute_cap": "12.0",
+  "gpu_peak_bw_gbs": 1792.0,
+  "schema_version": "dualpage_r5_ablations_v1",
+  "part": "a1_breakdown",
+  "mode": "full",
+  "gpu_tag": "g4",
+  "seed": 42,
+  "lock_clock": false,
+  "a2_workload": "all",
+  "a1_max_configs": 0,
+  "strict_a1_qc": true,
+  "max_batch_seconds": 0.0,
+  "synthetic": false,
+  "qwen3_model": "zhongweixie/inplace-ttt-qwen3-4b-64k-ttt",
+  "calibrated_hw_params": {
+    "bw_hbm_gbs": 1542.5719,
+    "bw_l2_gbs": 9568.4628,
+    "rho_l2": 0.78,
+    "t_launch_ms": 0.118728,
+    "seed_promo_latency_ms": 6.0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model_family": "mistral7b_nhs",
+  "model": "YoungXuan/Mistral-7B-v0.3-NHS",
+  "gpu_name": "NVIDIA L4",
+  "vram_total_gib": 22.034,
+  "status": "not_collected",
+  "error_code": "CUDA_OOM_L4_22GB",
+  "stage": "parity_audit (_eval_streaming_chunk_nlls)",
+  "weights_loaded": true,
+  "hf_load_report": "MistralForCausalLM loaded 291 weights; UNEXPECTED ttt_proj.weight on layers {0, 6, 12, 18, 24, 30}",
+  "allocated_gib_at_oom": 21.54,
+  "attempted_alloc_mib": 112.0,
+  "free_mib_at_oom": 77.12,
+  "command": "r4_multifamily_ttt_quality.py --scout --resume --max-batch-seconds 240 --model-family mistral7b_nhs --model YoungXuan/Mistral-7B-v0.3-NHS --ppl-len 8192 --longbench-len 4096 --fork-prefix-len 2048 --fork-post-len 1024",
+  "recommendation": "Run mistral7b_nhs scout/full on G4 (95 GB) or A100 (40 GB)."
+}

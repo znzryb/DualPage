@@ -1,0 +1,421 @@
+{
+  "schema_version": "dualpage_r4_slo_telemetry_v1",
+  "meta": {
+    "timestamp_utc": "2026-12-26T07:06:12.070616+00:00",
+    "git_commit": "unknown",
+    "python_version": "3.13.18",
+    "torch_version": "2.14.0+cu130",
+    "cuda_available": true,
+    "triton_version": "3.8.0",
+    "transformers_version": "5.24.1",
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_sm_count": 188,
+    "gpu_vram_gb": 94.97,
+    "gpu_compute_cap": "12.0",
+    "gpu_peak_bw_gbs": 1792.0,
+    "profile": "smoke",
+    "args": {
+      "smoke": true,
+      "full": false,
+      "traces": "code_agent",
+      "baselines": "dualpage_cost_aware,dualpage_autopromo,dualpage_always_dual,cow_pllm_fp32,static_qwen3",
+      "qps_list": "0.50,1.00,2.00,4.00",
+      "hw_telemetry_qps": "1.00",
+      "num_reqs": 32,
+      "model": "zhongweixie/inplace-ttt-qwen3-4b-64k-ttt",
+      "out_dir": "omitted",
+      "prefix_len": 2048,
+      "chunk_size": null,
+      "physical_page_size": null,
+      "max_concurrency": null,
+      "slo1_ttft_ms": 500.0,
+      "slo1_tpot_ms": 50.0,
+      "slo2_ttft_ms": 1000.0,
+      "slo2_tpot_ms": 100.0,
+      "nvml_poll_ms": 100.0,
+      "skip_hw_pass": false,
+      "sharegpt_file": null,
+      "azure_conv_csv": null,
+      "azure_code_csv": null,
+      "offline_traces": false,
+      "trace_stats_only": false,
+      "synthetic": false,
+      "peak_bf16_tflops": null,
+      "max_batch_seconds": 450.0,
+      "seed": 2027,
+      "resume": true,
+      "device": "cuda",
+      "dtype": "bfloat16"
+    },
+    "resolved_num_reqs": 32,
+    "resolved_qps_list": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "resolved_hw_qps_list": [
+      1.0
+    ],
+    "resolved_prefix_len": 2048,
+    "resolved_chunk_size": 1024,
+    "resolved_physical_page_size": 128,
+    "slo_tiers": {
+      "SLO1": [
+        500.0,
+        50.0
+      ],
+      "SLO2": [
+        1000.0,
+        100.0
+      ]
+    },
+    "model_params": 4022468096,
+    "peak_bf16_tflops": 503.8
+  },
+  "newly_written": 25,
+  "total_records": 25,
+  "oom_count": 0,
+  "goodput_90pct_summary": {
+    "code_agent": {
+      "dualpage_cost_aware": {
+        "SLO1_p95": {
+          "slo_tier": "SLO1",
+          "percentile_key": "joint_slo_attainment_p95",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO1_p99": {
+          "slo_tier": "SLO1",
+          "percentile_key": "joint_slo_attainment_p99",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO2_p95": {
+          "slo_tier": "SLO2",
+          "percentile_key": "joint_slo_attainment_p95",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO2_p99": {
+          "slo_tier": "SLO2",
+          "percentile_key": "joint_slo_attainment_p99",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        }
+      },
+      "dualpage_autopromo": {
+        "SLO1_p95": {
+          "slo_tier": "SLO1",
+          "percentile_key": "joint_slo_attainment_p95",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO1_p99": {
+          "slo_tier": "SLO1",
+          "percentile_key": "joint_slo_attainment_p99",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO2_p95": {
+          "slo_tier": "SLO2",
+          "percentile_key": "joint_slo_attainment_p95",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO2_p99": {
+          "slo_tier": "SLO2",
+          "percentile_key": "joint_slo_attainment_p99",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        }
+      },
+      "dualpage_always_dual": {
+        "SLO1_p95": {
+          "slo_tier": "SLO1",
+          "percentile_key": "joint_slo_attainment_p95",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO1_p99": {
+          "slo_tier": "SLO1",
+          "percentile_key": "joint_slo_attainment_p99",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO2_p95": {
+          "slo_tier": "SLO2",
+          "percentile_key": "joint_slo_attainment_p95",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO2_p99": {
+          "slo_tier": "SLO2",
+          "percentile_key": "joint_slo_attainment_p99",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        }
+      },
+      "cow_pllm_fp32": {
+        "SLO1_p95": {
+          "slo_tier": "SLO1",
+          "percentile_key": "joint_slo_attainment_p95",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO1_p99": {
+          "slo_tier": "SLO1",
+          "percentile_key": "joint_slo_attainment_p99",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO2_p95": {
+          "slo_tier": "SLO2",
+          "percentile_key": "joint_slo_attainment_p95",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7667,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO2_p99": {
+          "slo_tier": "SLO2",
+          "percentile_key": "joint_slo_attainment_p99",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7667,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        }
+      },
+      "static_qwen3": {
+        "SLO1_p95": {
+          "slo_tier": "SLO1",
+          "percentile_key": "joint_slo_attainment_p95",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO1_p99": {
+          "slo_tier": "SLO1",
+          "percentile_key": "joint_slo_attainment_p99",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 0.5,
+          "interpolated_qps_at_threshold": 0.7286,
+          "attained_at_max_qps": 1.0,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO2_p95": {
+          "slo_tier": "SLO2",
+          "percentile_key": "joint_slo_attainment_p95",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 1.0,
+          "interpolated_qps_at_threshold": 1.4,
+          "attained_at_max_qps": 0.9375,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        },
+        "SLO2_p99": {
+          "slo_tier": "SLO2",
+          "percentile_key": "joint_slo_attainment_p99",
+          "threshold": 0.9,
+          "num_qps_points": 4,
+          "max_qps_discrete": 1.0,
+          "interpolated_qps_at_threshold": 1.4,
+          "attained_at_max_qps": 0.9375,
+          "all_points_below_threshold": false,
+          "all_points_above_threshold": false
+        }
+      }
+    }
+  },
+  "budget": {
+    "max_batch_seconds": 450.0,
+    "elapsed_s": 422.852,
+    "budget_exhausted": false
+  },
+  "kernel_telemetry": {
+    "triton_available": true,
+    "cuda_available": true,
+    "kernels": {
+      "streaming_stage_z": {
+        "backend": "triton_cuda",
+        "n_regs": 18,
+        "n_spills": 0,
+        "shared_bytes": 0,
+        "num_warps": 4,
+        "num_stages": 3,
+        "D_FF": 9728,
+        "PAGE_SIZE": 128,
+        "BLOCK_K": 256
+      },
+      "streaming_conv1d_stage_y": {
+        "backend": "triton_cuda",
+        "n_regs": 36,
+        "n_spills": 0,
+        "shared_bytes": 0,
+        "num_warps": 4,
+        "num_stages": 3,
+        "D_MODEL": 2560,
+        "PAGE_SIZE": 128,
+        "BLOCK_V": 256
+      },
+      "flash_decode_prefix_split": {
+        "backend": "triton_cuda",
+        "n_regs": 90,
+        "n_spills": 0,
+        "shared_bytes": 1024,
+        "num_warps": 4,
+        "num_stages": 3,
+        "GQA_GROUP": 4,
+        "HEAD_DIM": 128,
+        "BLOCK_D": 128,
+        "BLOCK_N": 64,
+        "NUM_SPLITS": 16
+      },
+      "flash_decode_prefix_suffix_reduce": {
+        "backend": "triton_cuda",
+        "n_regs": 89,
+        "n_spills": 0,
+        "shared_bytes": 1024,
+        "num_warps": 4,
+        "num_stages": 3,
+        "GQA_GROUP": 4,
+        "HEAD_DIM": 128,
+        "BLOCK_D": 128,
+        "BLOCK_N": 64,
+        "NUM_SPLITS": 16,
+        "HAS_SUFFIX": true,
+        "USE_SUFFIX_MASK": false
+      },
+      "flash_decode_prefix_suffix_gqa": {
+        "backend": "triton_cuda",
+        "n_regs": 89,
+        "n_spills": 0,
+        "shared_bytes": 1024,
+        "num_warps": 4,
+        "num_stages": 3,
+        "composite": [
+          "flash_decode_prefix_split",
+          "flash_decode_prefix_suffix_reduce"
+        ],
+        "GQA_GROUP": 4,
+        "HEAD_DIM": 128,
+        "BLOCK_D": 128,
+        "BLOCK_N": 64,
+        "NUM_SPLITS": 16,
+        "HAS_SUFFIX": true,
+        "USE_SUFFIX_MASK": false
+      },
+      "flash_dual_ttt_split": {
+        "backend": "triton_cuda",
+        "n_regs": 72,
+        "n_spills": 0,
+        "shared_bytes": 2048,
+        "num_warps": 4,
+        "num_stages": 3,
+        "D_FF": 9728,
+        "D_MODEL": 2560,
+        "CHUNK_SIZE": 128,
+        "SUBPAGES_PER_CHUNK": 8,
+        "USE_SLOT_ETA": false,
+        "S_SPLIT": 64,
+        "BLOCK_T": 8,
+        "BLOCK_K": 512,
+        "BLOCK_V": 256
+      },
+      "flash_dual_ttt_reduce": {
+        "backend": "triton_cuda",
+        "n_regs": 16,
+        "n_spills": 0,
+        "shared_bytes": 0,
+        "num_warps": 4,
+        "num_stages": 3,
+        "D_MODEL": 2560,
+        "S_SPLIT": 64,
+        "BLOCK_V": 256
+      }
+    }
+  }
+}

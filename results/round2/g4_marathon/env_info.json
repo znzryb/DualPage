@@ -1,0 +1,18 @@
+{
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "sm_count": 188,
+  "vram_gb": 94.971,
+  "compute_capability": "12.0",
+  "torch_version": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "triton_version": "3.8.0",
+  "transformers_version": "5.24.1",
+  "timestamp_utc": "2026-12-23T16:16:56Z",
+  "git_commit": "02a7b80",
+  "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "uv_path": "/usr/local/bin/uv",
+  "disk_free_gb": 235.57,
+  "payload_size_bytes": 182806,
+  "init_elapsed_s": 6.29,
+  "nvidia_smi": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 580.82.07, 97887 MiB, 97251 MiB"
+}

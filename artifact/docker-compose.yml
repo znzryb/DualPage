@@ -1,0 +1,120 @@
+# =============================================================================
+# DualPage — Docker Compose Profiles
+# =============================================================================
+# Usage (run from `artifact/`):
+#
+#   1. Tier 0 — CPU-only verification, pytest & figure regeneration (no GPU):
+#        docker compose --profile cpu-verify run --rm cpu-verify
+#
+#   2. Tier 1 — Fast GPU verification gate (~15–35 min on L4 22 GB / T4 15 GB):
+#        docker compose --profile gpu-gate run --rm gpu-gate
+#
+#   3. Tier 2 — Full evaluation matrix (A100 40/80 GB, G4 Blackwell 95 GB, H100):
+#        docker compose --profile gpu-full run --rm gpu-full
+#
+# Optional environment overrides:
+#   HF_TOKEN=<token>              # For gated HF models (e.g. Llama-3.1-8B if required)
+#   HF_CACHE_DIR=/path/to/hf      # Reuse host HuggingFace cache (default: ./hf_cache)
+#   DUALPAGE_OUT_DIR=/path/to/out # Host output directory (default: ./outputs)
+#   NVIDIA_VISIBLE_DEVICES=0      # Pin a specific GPU index
+# =============================================================================
+
+services:
+  cpu-verify:
+    profiles: ["cpu-verify"]
+    build:
+      context: ..
+      dockerfile: artifact/Dockerfile
+      target: cpu-verify
+    image: dualpage:cpu
+    environment:
+      PYTHONHASHSEED: "2027"
+      OMP_NUM_THREADS: "4"
+      MPLBACKEND: "Agg"
+    volumes:
+      - "${DUALPAGE_OUT_DIR:-./outputs}:/outputs"
+      - "${HF_CACHE_DIR:-./hf_cache}:/cache/huggingface"
+    command:
+      - bash
+      - artifact/reproduce_all.sh
+      - --tier0-cpu
+      - --out-dir
+      - /outputs/tier0_cpu
+
+  gpu-gate:
+    profiles: ["gpu-gate"]
+    build:
+      context: ..
+      dockerfile: artifact/Dockerfile
+      target: gpu-runtime
+    image: dualpage:gpu
+    ipc: host
+    shm_size: "16gb"
+    environment:
+      PYTHONHASHSEED: "2027"
+      CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+      HF_HOME: "/cache/huggingface"
+      TRITON_CACHE_DIR: "/cache/triton"
+      HF_TOKEN: "${HF_TOKEN:-}"
+      NVIDIA_VISIBLE_DEVICES: "${NVIDIA_VISIBLE_DEVICES:-0}"
+      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+    volumes:
+      - "${DUALPAGE_OUT_DIR:-./outputs}:/outputs"
+      - "${HF_CACHE_DIR:-./hf_cache}:/cache/huggingface"
+      - triton_cache:/cache/triton
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command:
+      - bash
+      - artifact/reproduce_all.sh
+      - --tier1-l4
+      - --out-dir
+      - /outputs/tier1_l4
+
+  gpu-full:
+    profiles: ["gpu-full"]
+    build:
+      context: ..
+      dockerfile: artifact/Dockerfile
+      target: gpu-runtime
+    image: dualpage:gpu
+    ipc: host
+    shm_size: "32gb"
+    # Required for `ncu` GPU hardware performance counters and `nvidia-smi -lgc`
+    # clock locking when host kernel sets `NVreg_RestrictProfilingToAdminUsers=1`.
+    cap_add:
+      - SYS_ADMIN
+    environment:
+      PYTHONHASHSEED: "2027"
+      CUBLAS_WORKSPACE_CONFIG: ":4096:8"
+      HF_HOME: "/cache/huggingface"
+      TRITON_CACHE_DIR: "/cache/triton"
+      HF_TOKEN: "${HF_TOKEN:-}"
+      NVIDIA_VISIBLE_DEVICES: "${NVIDIA_VISIBLE_DEVICES:-0}"
+      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+    volumes:
+      - "${DUALPAGE_OUT_DIR:-./outputs}:/outputs"
+      - "${HF_CACHE_DIR:-./hf_cache}:/cache/huggingface"
+      - triton_cache:/cache/triton
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command:
+      - bash
+      - artifact/reproduce_all.sh
+      - --tier2-full
+      - --out-dir
+      - /outputs/tier2_full
+
+volumes:
+  triton_cache:
+    name: dualpage_triton_cache

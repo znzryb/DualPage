@@ -1,0 +1,96 @@
+{
+  "schema_version": "dualpage_r6_option_b_v2_1",
+  "timestamp_utc": "2026-12-27T14:58:32.164307+00:00",
+  "gpu_tag": "l4",
+  "gpu_name": "NVIDIA L4",
+  "synthetic": false,
+  "gate_passed": false,
+  "cg_capture_info": {
+    "decode_cg_captured": true,
+    "prefill_cg_captured": true,
+    "capture_ms": 5841.385,
+    "graph_pool_vram_gib": 0.2832,
+    "buckets_requested": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "error": null
+  },
+  "graph_pool_vram_limit_gib": 0.8,
+  "pad_slot_audit": {
+    "steps_executed": 2000,
+    "page0_z_max_diff": 0.0,
+    "page0_y_max_diff": 0.0,
+    "pad_slot_points_to_dummy_pid": true,
+    "pad_slot_counters_zero": false,
+    "zero_dirty_write": false
+  },
+  "eager_parity_by_batch": {
+    "B1": {
+      "top1_match_rate": 1.0,
+      "max_logit_diff": 0.0
+    },
+    "B3": {
+      "top1_match_rate": 1.0,
+      "max_logit_diff": 0.0
+    },
+    "B5": {
+      "top1_match_rate": 1.0,
+      "max_logit_diff": 0.0
+    },
+    "B9": {
+      "top1_match_rate": 1.0,
+      "max_logit_diff": 0.125
+    }
+  },
+  "decode_b_le_4_cg_tpot_ms": 51.184,
+  "prefill_s256_speedup": {
+    "chunk_tokens": 256,
+    "eager_chunk_ms": 335.6034,
+    "cg_chunk_ms": 327.2567,
+    "cg_tail16_ms": 86.0959,
+    "speedup_x": 1.026
+  },
+  "serving_replay_checks": {
+    "dp_ca_skirental": {
+      "num_reqs": 100,
+      "wall_s": 201.83,
+      "cg_replay_frac": 1.0,
+      "cg_graph_pool_vram_gib": 0.2441,
+      "itl_p95_ms": 189.036,
+      "decode_step_tpot_p95_ms": 72.176,
+      "passed_replay_gate": true
+    },
+    "cow_pllm_fp32": {
+      "num_reqs": 24,
+      "wall_s": 53.742,
+      "cg_replay_frac": 1.0,
+      "cg_graph_pool_vram_gib": 0.2441,
+      "itl_p95_ms": 152.418,
+      "decode_step_tpot_p95_ms": 60.846,
+      "passed_replay_gate": true
+    },
+    "cow_rw_ttt_bf16": {
+      "num_reqs": 24,
+      "wall_s": 51.942,
+      "cg_replay_frac": 1.0,
+      "cg_graph_pool_vram_gib": 0.2246,
+      "itl_p95_ms": 127.926,
+      "decode_step_tpot_p95_ms": 51.727,
+      "passed_replay_gate": true
+    }
+  },
+  "cu_calibrator": {
+    "tree_agent_n100_wall_s": 201.83,
+    "empirical_scale_ratio": 0.8589,
+    "projected_baseline_cu": 86.6453,
+    "projected_hardcap_cu": 103.9744,
+    "budget_cap_cu": 103.0,
+    "hard_stop_cap_cu": 124.0,
+    "recommendation": "KEEP_FULL_148_MATRIX"
+  },
+  "n_spills": 0
+}

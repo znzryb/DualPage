@@ -1,0 +1,194 @@
+{
+  "schema_version": "dualpage_r4_multifamily_quality_v1",
+  "profile": "scout",
+  "meta": {
+    "timestamp_utc": "2026-12-26T06:39:01.353046+00:00",
+    "git_commit": "unknown",
+    "python_version": "3.13.18",
+    "torch_version": "2.14.0+cu130",
+    "cuda_available": true,
+    "triton_version": "3.8.0",
+    "transformers_version": "5.24.1",
+    "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_sm_count": 188,
+    "gpu_vram_gb": 94.97,
+    "gpu_compute_cap": "12.0",
+    "gpu_peak_bw_gbs": 1792.0,
+    "args": {
+      "scout": true,
+      "full": false,
+      "model_family": "mistral7b_nhs",
+      "model": "YoungXuan/Mistral-7B-v0.3-NHS",
+      "benchmarks": "parity_audit,domain_shift_ppl,longbench_v2,hard_fork_qa",
+      "ttt_update_mode": "chunk_sgd",
+      "out_dir": "omitted",
+      "ppl_len": null,
+      "longbench_len": null,
+      "fork_prefix_len": null,
+      "fork_post_len": null,
+      "chunk_size": null,
+      "n_domain_docs": null,
+      "n_longbench": null,
+      "n_hard_fork": null,
+      "gen_tokens": null,
+      "offline_datasets": false,
+      "synthetic": false,
+      "max_batch_seconds": 430.0,
+      "seed": 2027,
+      "resume": true,
+      "device": "cuda",
+      "dtype": "bfloat16"
+    },
+    "model_inspection": {
+      "model_family": "mistral7b_nhs",
+      "model_type": "mistral",
+      "sliding_window": null,
+      "discovered_checkpoint_ttt_layers": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30
+      ],
+      "checkpoint_has_ttt_proj": true,
+      "checkpoint_has_ttt_conv": false,
+      "resolved_ttt_layers": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30
+      ],
+      "resolved_chunk_size": 1024,
+      "resolved_ttt_lr": 0.15,
+      "resolved_ttt_inner_opt": "sgd",
+      "resolved_ttt_norm_preserve": true,
+      "resolved_ttt_predict_mode": "next",
+      "resolved_ttt_proj": true,
+      "resolved_ttt_conv": false,
+      "synthetic": false,
+      "model_name": "YoungXuan/Mistral-7B-v0.3-NHS",
+      "loaded_proj_layers": 6
+    },
+    "resolved_chunk_size": 1024,
+    "resolved_ppl_len": 4096,
+    "resolved_longbench_len": 8192,
+    "resolved_fork_prefix_len": 4096,
+    "resolved_fork_post_len": 4096
+  },
+  "newly_written": 47,
+  "parity_summary": {
+    "max_abs_delta_nll": 0.001209,
+    "mean_abs_delta_nll": 0.000509,
+    "max_logit_rel_err": 0.004854,
+    "logit_cosine": 0.999942,
+    "delta_cosine": 0.999962,
+    "delta_cosine_reliable": true,
+    "ttt_shift_norm_dp": 1750.90588,
+    "ttt_shift_norm_ref": 1751.15613,
+    "ttt_shift_rel_norm": 0.600266,
+    "token_match_rate": 1.0,
+    "static_minus_dp_nll": -5.654975,
+    "static_minus_ref_nll": -5.654466,
+    "audit_len": 4096,
+    "static_mean_nll": 1.191573,
+    "official_ttt_mean_nll": 6.84604,
+    "dualpage_mean_nll": 6.846549,
+    "dualpage_path": "triton_ready",
+    "official_path": "sequential_official_seq"
+  },
+  "benchmark_summaries": {
+    "domain_shift_ppl": {
+      "dataset_source": "hf:emozilla/pg19-test+hf:Nan-Do/code-search-net-python+hf:Salesforce/wikitext-103",
+      "ppl_len": 4096,
+      "num_docs": 4,
+      "mean_nll_by_variant": {
+        "dualpage": 7.027628,
+        "official_ttt": 7.027397,
+        "static": 1.597005
+      },
+      "late_chunks_nll_gain_vs_static": -8.266481,
+      "max_abs_delta_nll_dp_vs_official": 0.000752
+    },
+    "longbench_v2": {
+      "dataset_source": "hf:THUDM/LongBench-v2",
+      "num_items": 6,
+      "mean_score_by_variant": {
+        "dualpage": 0.0,
+        "official_ttt": 0.0,
+        "static": 0.166667
+      },
+      "ttt_minus_static_acc": -0.166667,
+      "paired_bootstrap_dp_vs_static": {
+        "n_pairs": 6,
+        "mean_a": 0.0,
+        "mean_b": 0.166667,
+        "mean_diff": -0.166667,
+        "ci_low": -0.5,
+        "ci_high": 0.0,
+        "ci_excludes_zero": false,
+        "n_boot": 2000,
+        "alpha": 0.05,
+        "seed": 2027
+      },
+      "mcnemar_dp_vs_static": {
+        "n_pairs": 6,
+        "b_a_only": 0,
+        "c_b_only": 1,
+        "n_discordant": 1,
+        "p_value": 1.0
+      }
+    },
+    "hard_fork_qa": {
+      "num_pairs": 4,
+      "prefix_len": 4096,
+      "post_len": 4096,
+      "mean_acc_by_variant": {
+        "dualpage": 0.0,
+        "official_ttt": 0.0,
+        "prefix_only_ttt": 0.0,
+        "static": 1.0
+      },
+      "crosstalk_rate_by_variant": {
+        "dualpage": 0.0,
+        "official_ttt": 0.0,
+        "prefix_only_ttt": 0.0,
+        "static": 0.0
+      },
+      "dualpage_crosstalk_rate": 0.0,
+      "ttt_minus_static_acc": -1.0,
+      "bootstrap_ci_dualpage": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 4
+      }
+    }
+  },
+  "scout_gate": {
+    "decision": "STOP_LOSS_NO_SEPARATION",
+    "proceed_to_full": false,
+    "parity_pass": true,
+    "parity_gate_mode": "nll_and_delta_cosine",
+    "positive_separation_tasks": [],
+    "metrics": {
+      "max_abs_delta_nll": 0.001209,
+      "delta_cosine": 0.999962,
+      "delta_cosine_reliable": true,
+      "logit_cosine": 0.999942,
+      "token_match_rate": 1.0,
+      "domain_shift_late_nll_gain": -8.266481,
+      "longbench_acc_gain": -0.166667,
+      "hard_fork_acc_gain": -1.0,
+      "dualpage_crosstalk_rate": 0.0
+    },
+    "reason": "DualPage parity passed (nll_and_delta_cosine), but Official TTT did not beat Static on scout tasks (ppl_gain=-8.266481, lb_gain=-0.166667, fork_gain=-1.0)."
+  },
+  "budget": {
+    "max_batch_seconds": 430.0,
+    "elapsed_s": 214.221,
+    "budget_exhausted": false
+  }
+}

@@ -1,0 +1,944 @@
+{
+  "audit_timestamp_utc": "2026-12-24T05:34:50.939517+00:00",
+  "source": "public Hugging Face Hub REST API (https://huggingface.co/api/models)",
+  "purpose": "DualPage Round 3 P2 Item 4: check for public >4B / >8B pretrained In-Place TTT, TTT-NTP, LaCT, or Test-Time Training LLM checkpoints and decide whether Qwen3-14B random-init TTT adapter can be replaced.",
+  "queries": {
+    "author=YoungXuan": {
+      "count": 3,
+      "top_hits": [
+        "YoungXuan/Llama-3.1-8B-NHS",
+        "YoungXuan/Qwen3-0.6B-NHS",
+        "YoungXuan/Mistral-7B-v0.3-NHS"
+      ]
+    },
+    "author=zhongweixie": {
+      "count": 21,
+      "top_hits": [
+        "zhongweixie/inplace-ttt-qwen3-4b-32k-ttt",
+        "zhongweixie/inplace-ttt-qwen3-4b-64k-ttt",
+        "zhongweixie/inplace-ttt-qwen3-4b-32k-baseline",
+        "zhongweixie/inplace-ttt-qwen3-4b-64k-baseline",
+        "zhongweixie/PocketWorker-8B-ClawEval-GDPO",
+        "zhongweixie/PocketWorker-8B-ClawEval-DrGRPO",
+        "zhongweixie/claw-rl-v13-gdpo",
+        "zhongweixie/PocketWorker-8B-ClawEval-GiGPO",
+        "zhongweixie/PocketWorker-8B-ClawEval-GRPO",
+        "zhongweixie/Llama-3.2-1B-NEW-dpo-math-30epoch-lr2e-7-bs16-beta0.01-entropy_non_linear_1500"
+      ]
+    },
+    "author=yancyou": {
+      "count": 0,
+      "top_hits": []
+    },
+    "author=Test-Time-Training": {
+      "count": 9,
+      "top_hits": [
+        "Test-Time-Training/ttt-linear-1.3b-pile-8k",
+        "Test-Time-Training/ttt-linear-760m-pile-8k",
+        "Test-Time-Training/ttt-mlp-760m-pile-8k",
+        "Test-Time-Training/ttt-linear-125m-books-2k",
+        "Test-Time-Training/ttt-mlp-125m-books-2k",
+        "Test-Time-Training/ttt-linear-350m-books-2k",
+        "Test-Time-Training/ttt-mlp-350m-books-2k",
+        "Test-Time-Training/ttt-mlp-1.3b-pile-8k",
+        "Test-Time-Training/ttt-linear-1.3b-books-32k"
+      ]
+    },
+    "search=in-place-ttt": {
+      "count": 5,
+      "top_hits": [
+        "zhongweixie/inplace-ttt-qwen3-4b-32k-ttt",
+        "zhongweixie/inplace-ttt-qwen3-4b-64k-ttt",
+        "zhongweixie/inplace-ttt-qwen3-4b-32k-baseline",
+        "zhongweixie/inplace-ttt-qwen3-4b-64k-baseline",
+        "zhongweixie/inplace-ttt-models"
+      ]
+    },
+    "search=inplace-ttt": {
+      "count": 5,
+      "top_hits": [
+        "zhongweixie/inplace-ttt-qwen3-4b-32k-ttt",
+        "zhongweixie/inplace-ttt-qwen3-4b-64k-ttt",
+        "zhongweixie/inplace-ttt-qwen3-4b-32k-baseline",
+        "zhongweixie/inplace-ttt-qwen3-4b-64k-baseline",
+        "zhongweixie/inplace-ttt-models"
+      ]
+    },
+    "search=inplace_ttt": {
+      "count": 5,
+      "top_hits": [
+        "zhongweixie/inplace-ttt-qwen3-4b-32k-ttt",
+        "zhongweixie/inplace-ttt-qwen3-4b-64k-ttt",
+        "zhongweixie/inplace-ttt-qwen3-4b-32k-baseline",
+        "zhongweixie/inplace-ttt-qwen3-4b-64k-baseline",
+        "zhongweixie/inplace-ttt-models"
+      ]
+    },
+    "search=ttt-ntp": {
+      "count": 0,
+      "top_hits": []
+    },
+    "search=ttt_ntp": {
+      "count": 0,
+      "top_hits": []
+    },
+    "search=ttt-e2e": {
+      "count": 5,
+      "top_hits": [
+        "LeoLearntoCode/ttt-e2e-nav-qwen2.5-vl-3b",
+        "Luxel/ttt-e2e-125m-results",
+        "Luxel/ttt-e2e-760m-results",
+        "paulzy/e2e-1b-tttbin-cad2-eff050-z0001-gtcf-soft-step-1024",
+        "paulzy/e2e-3b-tttbin-cad2-eff050-z0001-gtcf-soft-step-1024"
+      ]
+    },
+    "search=e2-ttt": {
+      "count": 9,
+      "top_hits": [
+        "zeyun-zhong/e2-ttt-mlp-340M-15B",
+        "zeyun-zhong/e2-ttt-mlp-1.3B-15B",
+        "zeyun-zhong/e2-ttt-swiglu-1.3B-15B",
+        "LeoLearntoCode/ttt-e2e-nav-qwen2.5-vl-3b",
+        "zeyun-zhong/e2-ttt-swiglu-340M-15B",
+        "Luxel/ttt-e2e-125m-results",
+        "Luxel/ttt-e2e-760m-results",
+        "paulzy/e2e-1b-tttbin-cad2-eff050-z0001-gtcf-soft-step-1024",
+        "paulzy/e2e-3b-tttbin-cad2-eff050-z0001-gtcf-soft-step-1024"
+      ]
+    },
+    "search=lact_llm": {
+      "count": 1,
+      "top_hits": [
+        "YunjinZhang/lact_llm"
+      ]
+    },
+    "search=lact_swiglu": {
+      "count": 0,
+      "top_hits": []
+    },
+    "search=TTT-Qwen3": {
+      "count": 50,
+      "top_hits": [
+        "deepseek-ai/eagle3_qwen3_4b_ttt7",
+        "deepseek-ai/eagle3_qwen3_8b_ttt7",
+        "deepseek-ai/eagle3_qwen3_14b_ttt7",
+        "mradermacher/MATH-TTT-Qwen3-8B-Base-TTRL-GGUF",
+        "zhongweixie/inplace-ttt-qwen3-4b-32k-ttt",
+        "zhongweixie/inplace-ttt-qwen3-4b-64k-ttt",
+        "mradermacher/AIME-TTT-Qwen3-8B-Base-TTRL-GGUF",
+        "zhongweixie/inplace-ttt-qwen3-4b-32k-baseline",
+        "AngelSlim/Qwen3-8B-MTP-TTT3",
+        "ttttonyhe/Qwen3-4B-Instruct-RETA-Base"
+      ]
+    },
+    "search=TTT-Llama": {
+      "count": 50,
+      "top_hits": [
+        "featherless-ai-quants/stewy33-acc_rd_ttt-Llama-3.2-1B-Instruct-GGUF",
+        "mradermacher/AIME-TTT-llama3-Semantic-Ent0.000-GGUF",
+        "mradermacher/AIME-TTT-Llama-3.1-8B-TTRL-GGUF",
+        "mradermacher/MATH-TTT-llama3.2-TTRL-GGUF",
+        "Dogacel/paper-attention-drift-llama-post-ttt2",
+        "Gargaz/llama3.1-Q4_K_tttM-gguf",
+        "nm-testing/Eagle_Speculator_Llama_3_1_8B_TTT_speculators_conversion_test",
+        "TTTXXX01/Meta-Llama-3-8B-Instruct-6e-7",
+        "TTTXXX01/LLama-8B-Instruct-v0.1-MI-6e-7",
+        "Dogacel/paper-attention-drift-llama-pre-ttt2"
+      ]
+    },
+    "search=TTT-Mistral": {
+      "count": 8,
+      "top_hits": [
+        "TTTXXX01/Mistral-7B-Base-SimPO2-5e-7",
+        "tttt111/mistral-8b-test",
+        "TTTXXX01/Mistral-7B-Instruct-v0.2-MI-1e-6",
+        "TTTXXX01/Mistral-7B-Instruct-v0.2-MI-5e-7",
+        "haihp02/environment-ttt_mistralai_Mistral-7B-Instruct-v0.2",
+        "TTTXXX01/Mistral-7B-Base-MI-1e-6",
+        "TTTXXX01/Mistral-7B-Instruct-v0.2-MI-6e-7",
+        "TTTXXX01/Mistral-7B-Instruct-v0.2-MI-2e-5"
+      ]
+    },
+    "search=LaCT-7B": {
+      "count": 2,
+      "top_hits": [
+        "haihp02/lactroi1_mistralai_Mistral-7B-Instruct-v0.3",
+        "haihp02/lactroi_mistralai_Mistral-7B-Instruct-v0.3"
+      ]
+    },
+    "search=LaCT-8B": {
+      "count": 7,
+      "top_hits": [
+        "lactroiii/DeepSeek-R1-Distill-Llama-8B-Uncensored-GGUF",
+        "lactroiii/DeepSeek-R1-Distill-Llama-8B-abliterate-i1-GGUF",
+        "lactroiii/llama4-dolphin-8B-GGUF",
+        "lactroiii/dolphin-2.9.3-llama-3-8b-GGUF",
+        "lactroiii/DeepSeek-R1-Distill-Llama-8B-Uncensored-i1-GGUF",
+        "lactroiii/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF",
+        "lactroiii/Llama-3.1-Nemotron-Nano-VL-8B-V1"
+      ]
+    },
+    "search=LaCT-14B": {
+      "count": 1,
+      "top_hits": [
+        "lactroiii/DeepSeek-R1-Distill-Qwen-14B-abliterated-v2-GGUF"
+      ]
+    },
+    "search=ttt-14b": {
+      "count": 7,
+      "top_hits": [
+        "deepseek-ai/eagle3_qwen3_14b_ttt7",
+        "Marcellus-Zhao/TTT2Reel-Wan2.1-I2V-14B-480P",
+        "ricdomolm/ttt-mc-qwen-1.5-14b",
+        "HailNicol/qwen3-14b-ttt-ftl-v1",
+        "HailNicol/qwen3-14b-ttt-ftl-v2",
+        "HailNicol/qwen3-14b-ttt-ftl-v3",
+        "HailNicol/qwen3-14b-ttt-ftl-v4"
+      ]
+    },
+    "search=fast-weight": {
+      "count": 14,
+      "top_hits": [
+        "JobSeekers/rc-policy-weights-pptilt-fastempty3",
+        "JobSeekers/rc-policy-weights-psettle-fastempty2",
+        "JobSeekers/rc-policy-weights-fastA",
+        "JobSeekers/rc-policy-weights-psettle-fastempty",
+        "FastVideo/Hunyuan-Black-Myth-Wukong-lora-weight",
+        "abhishekar004/microplastic-fastercnn-weights",
+        "zhiyuanasad/fast-diffusion-weights",
+        "SilverGrace-26/fastvit-jax-weights",
+        "ivanfioravanti/FasterLivePortrait-MLX-weights",
+        "fastwalker1118/go_imitation_weights"
+      ]
+    },
+    "search=fast_weight": {
+      "count": 14,
+      "top_hits": [
+        "JobSeekers/rc-policy-weights-pptilt-fastempty3",
+        "JobSeekers/rc-policy-weights-psettle-fastempty2",
+        "JobSeekers/rc-policy-weights-fastA",
+        "JobSeekers/rc-policy-weights-psettle-fastempty",
+        "FastVideo/Hunyuan-Black-Myth-Wukong-lora-weight",
+        "abhishekar004/microplastic-fastercnn-weights",
+        "zhiyuanasad/fast-diffusion-weights",
+        "SilverGrace-26/fastvit-jax-weights",
+        "ivanfioravanti/FasterLivePortrait-MLX-weights",
+        "fastwalker1118/go_imitation_weights"
+      ]
+    },
+    "filter=test-time-training": {
+      "count": 50,
+      "top_hits": [
+        "Marcellus-Zhao/TTT2Reel-Wan2.2-TI2V-5B",
+        "Marcellus-Zhao/TTT2Reel-Wan2.1-I2V-14B-480P",
+        "IceXVII/Loom-1",
+        "zhongweixie/inplace-ttt-qwen3-4b-32k-ttt",
+        "zeyun-zhong/e2-ttt-mlp-340M-15B",
+        "zhongweixie/inplace-ttt-qwen3-4b-64k-ttt",
+        "Send-Off/Tessera-4B",
+        "zeyun-zhong/StreamTTT-4B",
+        "zeyun-zhong/e2-ttt-mlp-1.3B-15B",
+        "mlx-community/Qwen3-4B-ARC-MLX-4bit"
+      ]
+    },
+    "filter=in-place-ttt": {
+      "count": 2,
+      "top_hits": [
+        "zhongweixie/inplace-ttt-qwen3-4b-32k-ttt",
+        "zhongweixie/inplace-ttt-qwen3-4b-64k-ttt"
+      ]
+    },
+    "filter=ttt-ntp": {
+      "count": 1,
+      "top_hits": [
+        "YoungXuan/Llama-3.1-8B-NHS"
+      ]
+    },
+    "filter=lact": {
+      "count": 11,
+      "top_hits": [
+        "nlproj/lact_350M_rfull_bs256_lr3e-4_steps10000",
+        "paulzy/lact-1b-p24-1-explicit-all-one-gtcf-on-soft-z0001-step-2048",
+        "paulzy/lact-1b-p24-1-explicit-all-one-gtcf-on-soft-z001-step-2048",
+        "nlproj/lact_100M_r64_bs256_lr3e-4_steps5000",
+        "nlproj/lact_350M_r256_bs256_lr3e-4_steps10000",
+        "nlproj/lact_100M_rfull_bs256_lr3e-4_steps5000",
+        "nlproj/lact_100M_r32_bs256_lr3e-4_steps5000",
+        "nlproj/lact_350M_r64_bs256_lr3e-4_steps10000",
+        "nlproj/lact_100M_r8_bs256_lr3e-4_steps5000",
+        "LeeYG/test_lact"
+      ]
+    }
+  },
+  "candidates_verified": [
+    {
+      "repo_id": "YoungXuan/Llama-3.1-8B-NHS",
+      "classification": "pretrained_ttt_ntp_8b",
+      "total_params": 8130924544,
+      "total_size_bytes": 16261849088,
+      "downloads": 26,
+      "likes": 0,
+      "gated": false,
+      "has_safetensors": true,
+      "has_bin": false,
+      "created_at": "2026-08-15T12:53:49.000Z",
+      "last_modified": "2026-08-15T12:54:24.000Z",
+      "has_pretrained_fast_weight_adapter": true,
+      "ttt_weight_keys_count": 6,
+      "ttt_weight_keys": [
+        "model.layers.0.mlp.ttt_proj.weight",
+        "model.layers.12.mlp.ttt_proj.weight",
+        "model.layers.18.mlp.ttt_proj.weight",
+        "model.layers.24.mlp.ttt_proj.weight",
+        "model.layers.30.mlp.ttt_proj.weight",
+        "model.layers.6.mlp.ttt_proj.weight"
+      ],
+      "config_summary": {
+        "architectures": [
+          "LlamaForCausalLM"
+        ],
+        "model_type": "llama",
+        "hidden_size": 4096,
+        "intermediate_size": 14336,
+        "num_hidden_layers": 32,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "ttt_layers": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30
+        ],
+        "ttt_mode": true,
+        "ttt_conv": false,
+        "ttt_proj": true,
+        "ttt_predict_mode": "next",
+        "ttt_inner_opt": "specnorm",
+        "ttt_norm_preserve": true,
+        "ttt_lr": 0.3,
+        "ttt_chunk": 1024,
+        "ttt_target": "hidden_states",
+        "max_position_embeddings": 131072,
+        "vocab_size": 128256
+      },
+      "notes": "Largest verified public pretrained TTT checkpoint (8.13B BF16, 6 ttt_proj.weight tensors, ttt_conv=False, ttt_predict_mode='next', ttt_inner_opt='specnorm', ttt_norm_preserve=True, ttt_lr=0.3). Already used in DualPage."
+    },
+    {
+      "repo_id": "YoungXuan/Mistral-7B-v0.3-NHS",
+      "classification": "pretrained_ttt_ntp_7b",
+      "total_params": 7348686848,
+      "total_size_bytes": 14697373696,
+      "downloads": 9,
+      "likes": 0,
+      "gated": false,
+      "has_safetensors": true,
+      "has_bin": false,
+      "created_at": "2026-08-23T20:53:20.000Z",
+      "last_modified": "2026-08-23T20:53:54.000Z",
+      "has_pretrained_fast_weight_adapter": true,
+      "ttt_weight_keys_count": 6,
+      "ttt_weight_keys": [
+        "model.layers.0.mlp.ttt_proj.weight",
+        "model.layers.12.mlp.ttt_proj.weight",
+        "model.layers.18.mlp.ttt_proj.weight",
+        "model.layers.24.mlp.ttt_proj.weight",
+        "model.layers.30.mlp.ttt_proj.weight",
+        "model.layers.6.mlp.ttt_proj.weight"
+      ],
+      "config_summary": {
+        "architectures": [
+          "MistralForCausalLM"
+        ],
+        "model_type": "mistral",
+        "hidden_size": 4096,
+        "intermediate_size": 14336,
+        "num_hidden_layers": 32,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "ttt_layers": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30
+        ],
+        "ttt_mode": true,
+        "ttt_conv": false,
+        "ttt_proj": true,
+        "ttt_predict_mode": "next",
+        "ttt_inner_opt": "sgd",
+        "ttt_norm_preserve": true,
+        "ttt_lr": 0.15,
+        "ttt_chunk": 1024,
+        "ttt_target": "hidden_states",
+        "max_position_embeddings": 32768,
+        "vocab_size": 32768
+      },
+      "notes": "Real pretrained 7.35B BF16 TTT-NTP checkpoint (6 ttt_proj.weight tensors, ttt_conv=False, ttt_predict_mode='next', ttt_inner_opt='sgd', ttt_norm_preserve=True, ttt_lr=0.15). Strong new candidate for a third real pretrained backbone family (Mistral-7B)."
+    },
+    {
+      "repo_id": "zhongweixie/inplace-ttt-qwen3-4b-64k-ttt",
+      "classification": "pretrained_inplace_ttt_4b",
+      "total_params": 4450822656,
+      "total_size_bytes": 8901645312,
+      "downloads": 123,
+      "likes": 0,
+      "gated": false,
+      "has_safetensors": true,
+      "has_bin": false,
+      "created_at": "2026-09-05T07:02:10.000Z",
+      "last_modified": "2026-09-05T07:08:21.000Z",
+      "has_pretrained_fast_weight_adapter": true,
+      "ttt_weight_keys_count": 12,
+      "ttt_weight_keys": [
+        "model.layers.0.mlp.ttt_conv.weight",
+        "model.layers.0.mlp.ttt_proj.weight",
+        "model.layers.12.mlp.ttt_conv.weight",
+        "model.layers.12.mlp.ttt_proj.weight",
+        "model.layers.18.mlp.ttt_conv.weight",
+        "model.layers.18.mlp.ttt_proj.weight",
+        "model.layers.24.mlp.ttt_conv.weight",
+        "model.layers.24.mlp.ttt_proj.weight",
+        "model.layers.30.mlp.ttt_conv.weight",
+        "model.layers.30.mlp.ttt_proj.weight",
+        "model.layers.6.mlp.ttt_conv.weight",
+        "model.layers.6.mlp.ttt_proj.weight"
+      ],
+      "config_summary": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "model_type": "qwen3",
+        "hidden_size": 2560,
+        "intermediate_size": 9728,
+        "num_hidden_layers": 36,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "ttt_layers": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30
+        ],
+        "ttt_mode": true,
+        "ttt_proj": true,
+        "ttt_lr": 3,
+        "ttt_chunk": 1024,
+        "ttt_target": "hidden_states",
+        "max_position_embeddings": 65536,
+        "vocab_size": 151936
+      },
+      "notes": "Real pretrained 4.45B BF16 In-Place TTT checkpoint (6 ttt_conv + 6 ttt_proj tensors, ttt_target='hidden_states', ttt_lr=3, ttt_chunk=1024, max_pos=65536). Primary DualPage & upstream pLLM benchmark model."
+    },
+    {
+      "repo_id": "zhongweixie/inplace-ttt-qwen3-4b-32k-ttt",
+      "classification": "pretrained_inplace_ttt_4b",
+      "total_params": 4450822656,
+      "total_size_bytes": 8901645312,
+      "downloads": 189,
+      "likes": 0,
+      "gated": false,
+      "has_safetensors": true,
+      "has_bin": false,
+      "created_at": "2026-09-05T06:58:33.000Z",
+      "last_modified": "2026-09-05T07:03:31.000Z",
+      "has_pretrained_fast_weight_adapter": true,
+      "ttt_weight_keys_count": 12,
+      "ttt_weight_keys": [
+        "model.layers.0.mlp.ttt_conv.weight",
+        "model.layers.0.mlp.ttt_proj.weight",
+        "model.layers.12.mlp.ttt_conv.weight",
+        "model.layers.12.mlp.ttt_proj.weight",
+        "model.layers.18.mlp.ttt_conv.weight",
+        "model.layers.18.mlp.ttt_proj.weight",
+        "model.layers.24.mlp.ttt_conv.weight",
+        "model.layers.24.mlp.ttt_proj.weight",
+        "model.layers.30.mlp.ttt_conv.weight",
+        "model.layers.30.mlp.ttt_proj.weight",
+        "model.layers.6.mlp.ttt_conv.weight",
+        "model.layers.6.mlp.ttt_proj.weight"
+      ],
+      "config_summary": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "model_type": "qwen3",
+        "hidden_size": 2560,
+        "intermediate_size": 9728,
+        "num_hidden_layers": 36,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "ttt_layers": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30
+        ],
+        "ttt_mode": true,
+        "ttt_proj": true,
+        "ttt_lr": 3,
+        "ttt_chunk": 1024,
+        "ttt_target": "hidden_states",
+        "max_position_embeddings": 32768,
+        "vocab_size": 151936
+      },
+      "notes": "Real pretrained 4.45B BF16 In-Place TTT checkpoint (32K variant, 6 ttt_conv + 6 ttt_proj tensors)."
+    },
+    {
+      "repo_id": "YoungXuan/Qwen3-0.6B-NHS",
+      "classification": "pretrained_ttt_ntp_0.6b",
+      "total_params": 758972416,
+      "total_size_bytes": 1517981192,
+      "downloads": 12,
+      "likes": 0,
+      "gated": false,
+      "has_safetensors": true,
+      "has_bin": false,
+      "created_at": "2026-08-23T20:53:31.000Z",
+      "last_modified": "2026-08-23T20:53:40.000Z",
+      "has_pretrained_fast_weight_adapter": true,
+      "ttt_weight_keys_count": 0,
+      "ttt_weight_keys": [],
+      "config_summary": {
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "model_type": "qwen3",
+        "hidden_size": 1024,
+        "intermediate_size": 3072,
+        "num_hidden_layers": 28,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 8,
+        "ttt_layers": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20,
+          24
+        ],
+        "ttt_mode": true,
+        "ttt_conv": false,
+        "ttt_proj": true,
+        "ttt_predict_mode": "next",
+        "ttt_inner_opt": "sgd",
+        "ttt_norm_preserve": true,
+        "ttt_lr": 2.6,
+        "ttt_chunk": 1024,
+        "ttt_target": "hidden_states",
+        "max_position_embeddings": 32768,
+        "vocab_size": 151936
+      },
+      "notes": "Real pretrained 0.76B BF16 TTT-NTP checkpoint (7 TTT layers [0,4,8,12,16,20,24], ttt_inner_opt='sgd', ttt_lr=2.6, ttt_norm_preserve=True). Single-shard safetensors (no index json)."
+    },
+    {
+      "repo_id": "zeyun-zhong/e2-ttt-mlp-1.3B-15B",
+      "classification": "pretrained_e2_ttt_1.3b",
+      "total_params": 1517753728,
+      "total_size_bytes": 3035507456,
+      "downloads": 59,
+      "likes": 0,
+      "gated": false,
+      "has_safetensors": true,
+      "has_bin": false,
+      "created_at": "2026-08-30T20:59:48.000Z",
+      "last_modified": "2026-08-30T21:36:03.000Z",
+      "has_pretrained_fast_weight_adapter": true,
+      "ttt_weight_keys_count": 48,
+      "ttt_weight_keys": [
+        "model.layers.0.attn.ttt_norm_bias",
+        "model.layers.0.attn.ttt_norm_weight",
+        "model.layers.1.attn.ttt_norm_bias",
+        "model.layers.1.attn.ttt_norm_weight",
+        "model.layers.10.attn.ttt_norm_bias",
+        "model.layers.10.attn.ttt_norm_weight",
+        "model.layers.11.attn.ttt_norm_bias",
+        "model.layers.11.attn.ttt_norm_weight",
+        "model.layers.12.attn.ttt_norm_bias",
+        "model.layers.12.attn.ttt_norm_weight",
+        "model.layers.13.attn.ttt_norm_bias",
+        "model.layers.13.attn.ttt_norm_weight",
+        "model.layers.14.attn.ttt_norm_bias",
+        "model.layers.14.attn.ttt_norm_weight",
+        "model.layers.15.attn.ttt_norm_bias",
+        "model.layers.15.attn.ttt_norm_weight",
+        "model.layers.16.attn.ttt_norm_bias",
+        "model.layers.16.attn.ttt_norm_weight",
+        "model.layers.17.attn.ttt_norm_bias",
+        "model.layers.17.attn.ttt_norm_weight",
+        "model.layers.18.attn.ttt_norm_bias",
+        "model.layers.18.attn.ttt_norm_weight",
+        "model.layers.19.attn.ttt_norm_bias",
+        "model.layers.19.attn.ttt_norm_weight",
+        "model.layers.2.attn.ttt_norm_bias",
+        "model.layers.2.attn.ttt_norm_weight",
+        "model.layers.20.attn.ttt_norm_bias",
+        "model.layers.20.attn.ttt_norm_weight",
+        "model.layers.21.attn.ttt_norm_bias",
+        "model.layers.21.attn.ttt_norm_weight",
+        "model.layers.22.attn.ttt_norm_bias",
+        "model.layers.22.attn.ttt_norm_weight",
+        "model.layers.23.attn.ttt_norm_bias",
+        "model.layers.23.attn.ttt_norm_weight",
+        "model.layers.3.attn.ttt_norm_bias",
+        "model.layers.3.attn.ttt_norm_weight",
+        "model.layers.4.attn.ttt_norm_bias",
+        "model.layers.4.attn.ttt_norm_weight",
+        "model.layers.5.attn.ttt_norm_bias",
+        "model.layers.5.attn.ttt_norm_weight",
+        "model.layers.6.attn.ttt_norm_bias",
+        "model.layers.6.attn.ttt_norm_weight",
+        "model.layers.7.attn.ttt_norm_bias",
+        "model.layers.7.attn.ttt_norm_weight",
+        "model.layers.8.attn.ttt_norm_bias",
+        "model.layers.8.attn.ttt_norm_weight",
+        "model.layers.9.attn.ttt_norm_bias",
+        "model.layers.9.attn.ttt_norm_weight"
+      ],
+      "config_summary": {
+        "architectures": [
+          "E2TTTMLPForCausalLM"
+        ],
+        "model_type": "e2_ttt_mlp",
+        "hidden_size": 2048,
+        "intermediate_size": null,
+        "num_hidden_layers": 24,
+        "chunk_size": 512,
+        "max_position_embeddings": 2048,
+        "vocab_size": 32000
+      },
+      "notes": "Trained-from-scratch E2-TTT-MLP (1.52B BF16, 48 ttt_norm keys, chunk_size=512, max_pos=2048). Different architecture (E2TTTMLPForCausalLM), not >4B."
+    },
+    {
+      "repo_id": "zeyun-zhong/e2-ttt-swiglu-1.3B-15B",
+      "classification": "pretrained_e2_ttt_1.3b",
+      "total_params": 1542919552,
+      "total_size_bytes": 3085839104,
+      "downloads": 41,
+      "likes": 0,
+      "gated": false,
+      "has_safetensors": true,
+      "has_bin": false,
+      "created_at": "2026-08-30T21:18:39.000Z",
+      "last_modified": "2026-08-30T21:36:05.000Z",
+      "has_pretrained_fast_weight_adapter": true,
+      "ttt_weight_keys_count": 48,
+      "ttt_weight_keys": [
+        "model.layers.0.attn.ttt_norm_bias",
+        "model.layers.0.attn.ttt_norm_weight",
+        "model.layers.1.attn.ttt_norm_bias",
+        "model.layers.1.attn.ttt_norm_weight",
+        "model.layers.10.attn.ttt_norm_bias",
+        "model.layers.10.attn.ttt_norm_weight",
+        "model.layers.11.attn.ttt_norm_bias",
+        "model.layers.11.attn.ttt_norm_weight",
+        "model.layers.12.attn.ttt_norm_bias",
+        "model.layers.12.attn.ttt_norm_weight",
+        "model.layers.13.attn.ttt_norm_bias",
+        "model.layers.13.attn.ttt_norm_weight",
+        "model.layers.14.attn.ttt_norm_bias",
+        "model.layers.14.attn.ttt_norm_weight",
+        "model.layers.15.attn.ttt_norm_bias",
+        "model.layers.15.attn.ttt_norm_weight",
+        "model.layers.16.attn.ttt_norm_bias",
+        "model.layers.16.attn.ttt_norm_weight",
+        "model.layers.17.attn.ttt_norm_bias",
+        "model.layers.17.attn.ttt_norm_weight",
+        "model.layers.18.attn.ttt_norm_bias",
+        "model.layers.18.attn.ttt_norm_weight",
+        "model.layers.19.attn.ttt_norm_bias",
+        "model.layers.19.attn.ttt_norm_weight",
+        "model.layers.2.attn.ttt_norm_bias",
+        "model.layers.2.attn.ttt_norm_weight",
+        "model.layers.20.attn.ttt_norm_bias",
+        "model.layers.20.attn.ttt_norm_weight",
+        "model.layers.21.attn.ttt_norm_bias",
+        "model.layers.21.attn.ttt_norm_weight",
+        "model.layers.22.attn.ttt_norm_bias",
+        "model.layers.22.attn.ttt_norm_weight",
+        "model.layers.23.attn.ttt_norm_bias",
+        "model.layers.23.attn.ttt_norm_weight",
+        "model.layers.3.attn.ttt_norm_bias",
+        "model.layers.3.attn.ttt_norm_weight",
+        "model.layers.4.attn.ttt_norm_bias",
+        "model.layers.4.attn.ttt_norm_weight",
+        "model.layers.5.attn.ttt_norm_bias",
+        "model.layers.5.attn.ttt_norm_weight",
+        "model.layers.6.attn.ttt_norm_bias",
+        "model.layers.6.attn.ttt_norm_weight",
+        "model.layers.7.attn.ttt_norm_bias",
+        "model.layers.7.attn.ttt_norm_weight",
+        "model.layers.8.attn.ttt_norm_bias",
+        "model.layers.8.attn.ttt_norm_weight",
+        "model.layers.9.attn.ttt_norm_bias",
+        "model.layers.9.attn.ttt_norm_weight"
+      ],
+      "config_summary": {
+        "architectures": [
+          "E2TTTSwiGLUForCausalLM"
+        ],
+        "model_type": "e2_ttt_swiglu",
+        "hidden_size": 2048,
+        "intermediate_size": null,
+        "num_hidden_layers": 24,
+        "chunk_size": 512,
+        "max_position_embeddings": 2048,
+        "vocab_size": 32000
+      },
+      "notes": "Trained-from-scratch E2-TTT-SwiGLU (1.54B BF16, 48 ttt_norm keys, chunk_size=512, max_pos=2048). Different architecture (E2TTTSwiGLUForCausalLM), not >4B."
+    },
+    {
+      "repo_id": "YunjinZhang/lact_llm",
+      "classification": "pretrained_lact_760m",
+      "total_params": null,
+      "total_size_bytes": null,
+      "downloads": 0,
+      "likes": 2,
+      "gated": false,
+      "has_safetensors": true,
+      "has_bin": false,
+      "created_at": "2025-08-07T23:52:53.000Z",
+      "last_modified": "2025-08-08T00:26:14.000Z",
+      "has_pretrained_fast_weight_adapter": true,
+      "ttt_weight_keys_count": 0,
+      "ttt_weight_keys": [],
+      "config_summary": {},
+      "notes": "Subdirectory repo containing 760M LaCT checkpoints (momentum/muon, nheads=2/4, chunk2048). Not >4B."
+    },
+    {
+      "repo_id": "nlproj/lact_350M_r256_bs256_lr3e-4_steps10000",
+      "classification": "pretrained_lact_350m",
+      "total_params": 411972848,
+      "total_size_bytes": 1647945944,
+      "downloads": 7,
+      "likes": 0,
+      "gated": false,
+      "has_safetensors": true,
+      "has_bin": false,
+      "created_at": "2026-05-10T19:58:48.000Z",
+      "last_modified": "2026-05-10T19:59:01.000Z",
+      "has_pretrained_fast_weight_adapter": true,
+      "ttt_weight_keys_count": 0,
+      "ttt_weight_keys": [],
+      "config_summary": {
+        "architectures": [
+          "LaCTForCausalLM"
+        ],
+        "model_type": "lact_swiglu",
+        "hidden_size": 1024,
+        "intermediate_size": null,
+        "num_hidden_layers": 24,
+        "max_position_embeddings": 8192,
+        "vocab_size": 32000
+      },
+      "notes": "412M F32 LaCT-SwiGLU low-rank fast-weight model. Not >4B."
+    },
+    {
+      "repo_id": "lhahle/lact-np-alpha-fast32-slow64-340M",
+      "classification": "pretrained_lact_340m",
+      "total_params": 372512176,
+      "total_size_bytes": 1490104944,
+      "downloads": 8,
+      "likes": 0,
+      "gated": false,
+      "has_safetensors": true,
+      "has_bin": false,
+      "created_at": "2026-07-19T14:34:36.000Z",
+      "last_modified": "2026-07-19T14:34:53.000Z",
+      "has_pretrained_fast_weight_adapter": true,
+      "ttt_weight_keys_count": 0,
+      "ttt_weight_keys": [],
+      "config_summary": {
+        "architectures": [
+          "TTTForCausalLM"
+        ],
+        "model_type": "ttt",
+        "hidden_size": 1024,
+        "intermediate_size": null,
+        "num_hidden_layers": 22,
+        "chunk_size": 32,
+        "vocab_size": 32000,
+        "torch_dtype": "float32"
+      },
+      "notes": "373M F32 TTTForCausalLM checkpoint. Not >4B."
+    },
+    {
+      "repo_id": "LeoLearntoCode/ttt-e2e-nav-qwen2.5-vl-3b",
+      "classification": "robotics_vla_ttt_3b",
+      "total_params": 4363358208,
+      "total_size_bytes": 8726716434,
+      "downloads": 40,
+      "likes": 0,
+      "gated": false,
+      "has_safetensors": true,
+      "has_bin": false,
+      "created_at": "2026-12-11T00:39:57.000Z",
+      "last_modified": "2026-12-18T07:07:49.000Z",
+      "has_pretrained_fast_weight_adapter": true,
+      "ttt_weight_keys_count": 54,
+      "ttt_weight_keys": [
+        "model.layers.27.ttt_gate",
+        "model.layers.27.ttt_input_layernorm.weight",
+        "model.layers.27.ttt_mlp.down_proj.weight",
+        "model.layers.27.ttt_mlp.gate_proj.weight",
+        "model.layers.27.ttt_mlp.up_proj.weight",
+        "model.layers.27.ttt_output_layernorm.weight",
+        "model.layers.28.ttt_gate",
+        "model.layers.28.ttt_input_layernorm.weight",
+        "model.layers.28.ttt_mlp.down_proj.weight",
+        "model.layers.28.ttt_mlp.gate_proj.weight",
+        "model.layers.28.ttt_mlp.up_proj.weight",
+        "model.layers.28.ttt_output_layernorm.weight",
+        "model.layers.29.ttt_gate",
+        "model.layers.29.ttt_input_layernorm.weight",
+        "model.layers.29.ttt_mlp.down_proj.weight",
+        "model.layers.29.ttt_mlp.gate_proj.weight",
+        "model.layers.29.ttt_mlp.up_proj.weight",
+        "model.layers.29.ttt_output_layernorm.weight",
+        "model.layers.30.ttt_gate",
+        "model.layers.30.ttt_input_layernorm.weight",
+        "model.layers.30.ttt_mlp.down_proj.weight",
+        "model.layers.30.ttt_mlp.gate_proj.weight",
+        "model.layers.30.ttt_mlp.up_proj.weight",
+        "model.layers.30.ttt_output_layernorm.weight",
+        "model.layers.31.ttt_gate",
+        "model.layers.31.ttt_input_layernorm.weight",
+        "model.layers.31.ttt_mlp.down_proj.weight",
+        "model.layers.31.ttt_mlp.gate_proj.weight",
+        "model.layers.31.ttt_mlp.up_proj.weight",
+        "model.layers.31.ttt_output_layernorm.weight",
+        "model.layers.32.ttt_gate",
+        "model.layers.32.ttt_input_layernorm.weight",
+        "model.layers.32.ttt_mlp.down_proj.weight",
+        "model.layers.32.ttt_mlp.gate_proj.weight",
+        "model.layers.32.ttt_mlp.up_proj.weight",
+        "model.layers.32.ttt_output_layernorm.weight",
+        "model.layers.33.ttt_gate",
+        "model.layers.33.ttt_input_layernorm.weight",
+        "model.layers.33.ttt_mlp.down_proj.weight",
+        "model.layers.33.ttt_mlp.gate_proj.weight",
+        "model.layers.33.ttt_mlp.up_proj.weight",
+        "model.layers.33.ttt_output_layernorm.weight",
+        "model.layers.34.ttt_gate",
+        "model.layers.34.ttt_input_layernorm.weight",
+        "model.layers.34.ttt_mlp.down_proj.weight",
+        "model.layers.34.ttt_mlp.gate_proj.weight",
+        "model.layers.34.ttt_mlp.up_proj.weight",
+        "model.layers.34.ttt_output_layernorm.weight",
+        "model.layers.35.ttt_gate",
+        "model.layers.35.ttt_input_layernorm.weight",
+        "model.layers.35.ttt_mlp.down_proj.weight",
+        "model.layers.35.ttt_mlp.gate_proj.weight",
+        "model.layers.35.ttt_mlp.up_proj.weight",
+        "model.layers.35.ttt_output_layernorm.weight"
+      ],
+      "config_summary": {
+        "architectures": [
+          "TTTE2ENavForBC"
+        ],
+        "model_type": "qwen2_5_vl_ttt_e2e_nav",
+        "hidden_size": 2048,
+        "intermediate_size": 11008,
+        "num_hidden_layers": 36,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 2,
+        "max_position_embeddings": 128000,
+        "vocab_size": 151936,
+        "torch_dtype": "bfloat16"
+      },
+      "notes": "4.36B BF16 Qwen2.5-VL robotics navigation model (TTTE2ENavForBC, 54 ttt keys starting layer 27). Domain-specific VLA, not a >4B general LLM."
+    },
+    {
+      "repo_id": "zhongweixie/inplace-ttt-models",
+      "classification": "empty_placeholder_deleted",
+      "total_params": null,
+      "total_size_bytes": null,
+      "downloads": 0,
+      "likes": 0,
+      "gated": false,
+      "has_safetensors": false,
+      "has_bin": false,
+      "created_at": "2026-09-04T07:09:09.000Z",
+      "last_modified": "2026-09-04T09:25:12.000Z",
+      "has_pretrained_fast_weight_adapter": false,
+      "ttt_weight_keys_count": 0,
+      "ttt_weight_keys": [],
+      "config_summary": {},
+      "notes": "ByteDance Seed repo listing zero weight files; README states checkpoints evaluated May 15, 2026 were deleted after May 17, 2026."
+    },
+    {
+      "repo_id": "Test-Time-Training/ttt-linear-1.3b-books-32k",
+      "classification": "empty_placeholder_no_weights",
+      "total_params": null,
+      "total_size_bytes": null,
+      "downloads": 0,
+      "likes": 0,
+      "gated": false,
+      "has_safetensors": false,
+      "has_bin": false,
+      "created_at": "2024-08-25T00:36:07.000Z",
+      "last_modified": "2024-08-25T00:40:56.000Z",
+      "has_pretrained_fast_weight_adapter": false,
+      "ttt_weight_keys_count": 0,
+      "ttt_weight_keys": [],
+      "config_summary": {},
+      "notes": "No safetensors or bin/pt weights uploaded in repo."
+    },
+    {
+      "repo_id": "Test-Time-Training/ttt-mlp-1.3b-pile-8k",
+      "classification": "empty_placeholder_no_weights",
+      "total_params": null,
+      "total_size_bytes": null,
+      "downloads": 0,
+      "likes": 1,
+      "gated": false,
+      "has_safetensors": false,
+      "has_bin": false,
+      "created_at": "2024-07-28T20:43:24.000Z",
+      "last_modified": "2024-07-28T20:49:39.000Z",
+      "has_pretrained_fast_weight_adapter": false,
+      "ttt_weight_keys_count": 0,
+      "ttt_weight_keys": [],
+      "config_summary": {},
+      "notes": "No safetensors or bin/pt weights uploaded in repo."
+    }
+  ],
+  "false_positive_14b_candidates_ruled_out": [
+    {
+      "repo_id": "HailNicol/qwen3-14b-ttt-ftl-v1",
+      "reason": "PEFT LoRA adapter (adapter_config.json, lora_alpha=32) on Qwen/Qwen3-14B; no TTT fast-weight architecture or ttt_conv/ttt_proj weights."
+    },
+    {
+      "repo_id": "HailNicol/qwen3-14b-ttt-ftl-v2",
+      "reason": "PEFT LoRA adapter (adapter_config.json, lora_alpha=64) on Qwen/Qwen3-14B; no TTT fast-weight architecture or ttt_conv/ttt_proj weights."
+    },
+    {
+      "repo_id": "deepseek-ai/eagle3_qwen3_14b_ttt7",
+      "reason": "1-layer EAGLE-3 speculative draft head (Qwen3Eagle3Model, draft_num_hidden_layers=1); 'ttt7' refers to 7 training-time-test draft steps, not Test-Time Training fast weights."
+    },
+    {
+      "repo_id": "ricdomolm/ttt-mc-qwen-1.5-14b",
+      "reason": "Vanilla Qwen2ForCausalLM (Qwen1.5-14B, 6 .bin shards); zero ttt_* config fields or weights."
+    },
+    {
+      "repo_id": "Marcellus-Zhao/TTT2Reel-Wan2.1-I2V-14B-480P",
+      "reason": "Video generation model (Wan2.1 I2V), not an LLM."
+    }
+  ],
+  "verdict": {
+    "has_public_gt_8b_pretrained_ttt_llm": false,
+    "has_public_gt_4b_pretrained_ttt_llm": true,
+    "largest_public_pretrained_ttt_llm": "YoungXuan/Llama-3.1-8B-NHS (8.13B BF16)",
+    "additional_gt_4b_candidate_discovered": "YoungXuan/Mistral-7B-v0.3-NHS (7.35B BF16, ttt_inner_opt='sgd', ttt_lr=0.15, 6 real pretrained ttt_proj.weight tensors)",
+    "replace_qwen3_14b_random_init_adapter": false,
+    "rationale": "No public >8B (including 14B) pretrained In-Place TTT, TTT-NTP, or LaCT LLM checkpoint with fast-weight adapters exists on Hugging Face Hub as of this audit. Keep Qwen/Qwen3-14B explicitly documented as an architectural-scaling benchmark (random-init TTT adapters) and optionally add YoungXuan/Mistral-7B-v0.3-NHS (7.35B) as a third real pretrained TTT-NTP backbone family."
+  }
+}

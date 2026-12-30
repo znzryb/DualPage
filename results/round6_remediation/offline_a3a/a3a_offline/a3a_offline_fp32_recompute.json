@@ -1,0 +1,499 @@
+{
+  "schema_version": "dualpage_r6_a3a_offline_recompute_v2_1",
+  "measurement_mode": "analytic_bound",
+  "results_root": "results/round5",
+  "l_rem_values": [
+    64,
+    256
+  ],
+  "b_w": 4,
+  "hw_param_source": "ncu_informed",
+  "gpus": {
+    "a100": {
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "status": "collected",
+      "source_path": "results/round5/a100/a3_noise/r5_a3_records.jsonl",
+      "n_paired_points": 80,
+      "n_eval_tuples": 160,
+      "hw_params": {
+        "gpu_name": "NVIDIA A100-SXM4-40GB",
+        "bw_hbm_gbs": 1295.9718,
+        "bw_l2_gbs": 2669.3949,
+        "rho_l2": 0.99064,
+        "t_launch_ms": 0.256579,
+        "t_promo_intercept_ms": 5.05,
+        "t_promo_slope_ms_per_chunk": 1.91,
+        "t_promo": [
+          5.05,
+          1.91
+        ],
+        "seed_promo_latency_ms": 6.96
+      },
+      "old_unscaled_oracle_dual_frac": 0.25,
+      "oracle_dual_frac": 0.4,
+      "straddles_crossover": true,
+      "eval_full": {
+        "n_paired_points": 80,
+        "n_eval_tuples": 160,
+        "l_rem_values": [
+          64,
+          256
+        ],
+        "scale_promo_by_batch": true,
+        "b_w": 4,
+        "oracle_dual_frac": 0.4,
+        "straddles_crossover": true,
+        "noise_sweep": [
+          {
+            "noise_pct": 0.0,
+            "n_param_variants": 1,
+            "n_evaluations": 160,
+            "pred_dual_frac": 0.4813,
+            "decision_accuracy_pct": 91.875,
+            "mean_tpot_regret_pct": 0.8244,
+            "p95_tpot_regret_pct": 4.3501,
+            "max_tpot_regret_pct": 24.099,
+            "corner_mean_regret_pct": 0.0,
+            "mc_mean_regret_pct": 0.0
+          },
+          {
+            "noise_pct": 5.0,
+            "n_param_variants": 66,
+            "n_evaluations": 10560,
+            "pred_dual_frac": 0.4894,
+            "decision_accuracy_pct": 91.061,
+            "mean_tpot_regret_pct": 0.9649,
+            "p95_tpot_regret_pct": 11.0301,
+            "max_tpot_regret_pct": 35.13,
+            "corner_mean_regret_pct": 1.0021,
+            "mc_mean_regret_pct": 0.953
+          },
+          {
+            "noise_pct": 10.0,
+            "n_param_variants": 66,
+            "n_evaluations": 10560,
+            "pred_dual_frac": 0.4887,
+            "decision_accuracy_pct": 91.051,
+            "mean_tpot_regret_pct": 0.9808,
+            "p95_tpot_regret_pct": 11.0301,
+            "max_tpot_regret_pct": 35.13,
+            "corner_mean_regret_pct": 1.0645,
+            "mc_mean_regret_pct": 0.9541
+          },
+          {
+            "noise_pct": 20.0,
+            "n_param_variants": 66,
+            "n_evaluations": 10560,
+            "pred_dual_frac": 0.4908,
+            "decision_accuracy_pct": 90.331,
+            "mean_tpot_regret_pct": 1.2293,
+            "p95_tpot_regret_pct": 11.5007,
+            "max_tpot_regret_pct": 67.188,
+            "corner_mean_regret_pct": 1.5212,
+            "mc_mean_regret_pct": 1.1359
+          },
+          {
+            "noise_pct": 40.0,
+            "n_param_variants": 66,
+            "n_evaluations": 10560,
+            "pred_dual_frac": 0.5158,
+            "decision_accuracy_pct": 85.805,
+            "mean_tpot_regret_pct": 2.2919,
+            "p95_tpot_regret_pct": 18.2437,
+            "max_tpot_regret_pct": 95.1735,
+            "corner_mean_regret_pct": 2.9685,
+            "mc_mean_regret_pct": 2.0754
+          }
+        ]
+      },
+      "eval_focused_20_40": {
+        "n_paired_points": 80,
+        "n_eval_tuples": 160,
+        "l_rem_values": [
+          64,
+          256
+        ],
+        "scale_promo_by_batch": true,
+        "b_w": 4,
+        "oracle_dual_frac": 0.4,
+        "straddles_crossover": true,
+        "noise_sweep": [
+          {
+            "noise_pct": 20.0,
+            "n_param_variants": 66,
+            "n_evaluations": 10560,
+            "pred_dual_frac": 0.4973,
+            "decision_accuracy_pct": 89.763,
+            "mean_tpot_regret_pct": 1.293,
+            "p95_tpot_regret_pct": 11.5007,
+            "max_tpot_regret_pct": 67.188,
+            "corner_mean_regret_pct": 1.5212,
+            "mc_mean_regret_pct": 1.22
+          },
+          {
+            "noise_pct": 40.0,
+            "n_param_variants": 66,
+            "n_evaluations": 10560,
+            "pred_dual_frac": 0.4879,
+            "decision_accuracy_pct": 87.803,
+            "mean_tpot_regret_pct": 1.8037,
+            "p95_tpot_regret_pct": 16.3826,
+            "max_tpot_regret_pct": 95.1735,
+            "corner_mean_regret_pct": 2.9685,
+            "mc_mean_regret_pct": 1.4309
+          }
+        ]
+      }
+    },
+    "g4": {
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "status": "collected",
+      "source_path": "results/round5/g4/a3_noise/r5_a3_records.jsonl",
+      "n_paired_points": 80,
+      "n_eval_tuples": 160,
+      "hw_params": {
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "bw_hbm_gbs": 1542.5719,
+        "bw_l2_gbs": 4517.078,
+        "rho_l2": 0.99355,
+        "t_launch_ms": 0.118728,
+        "t_promo_intercept_ms": 3.84,
+        "t_promo_slope_ms_per_chunk": 1.03,
+        "t_promo": [
+          3.84,
+          1.03
+        ],
+        "seed_promo_latency_ms": 4.87
+      },
+      "old_unscaled_oracle_dual_frac": 0.5625,
+      "oracle_dual_frac": 0.6562,
+      "straddles_crossover": true,
+      "eval_full": {
+        "n_paired_points": 80,
+        "n_eval_tuples": 160,
+        "l_rem_values": [
+          64,
+          256
+        ],
+        "scale_promo_by_batch": true,
+        "b_w": 4,
+        "oracle_dual_frac": 0.6562,
+        "straddles_crossover": true,
+        "noise_sweep": [
+          {
+            "noise_pct": 0.0,
+            "n_param_variants": 1,
+            "n_evaluations": 160,
+            "pred_dual_frac": 0.625,
+            "decision_accuracy_pct": 90.625,
+            "mean_tpot_regret_pct": 0.7199,
+            "p95_tpot_regret_pct": 4.9102,
+            "max_tpot_regret_pct": 23.7727,
+            "corner_mean_regret_pct": 0.0,
+            "mc_mean_regret_pct": 0.0
+          },
+          {
+            "noise_pct": 5.0,
+            "n_param_variants": 66,
+            "n_evaluations": 10560,
+            "pred_dual_frac": 0.6222,
+            "decision_accuracy_pct": 90.341,
+            "mean_tpot_regret_pct": 0.8105,
+            "p95_tpot_regret_pct": 6.0527,
+            "max_tpot_regret_pct": 29.261,
+            "corner_mean_regret_pct": 0.8276,
+            "mc_mean_regret_pct": 0.805
+          },
+          {
+            "noise_pct": 10.0,
+            "n_param_variants": 66,
+            "n_evaluations": 10560,
+            "pred_dual_frac": 0.6193,
+            "decision_accuracy_pct": 90.322,
+            "mean_tpot_regret_pct": 0.85,
+            "p95_tpot_regret_pct": 6.0527,
+            "max_tpot_regret_pct": 36.8261,
+            "corner_mean_regret_pct": 0.8786,
+            "mc_mean_regret_pct": 0.8408
+          },
+          {
+            "noise_pct": 20.0,
+            "n_param_variants": 66,
+            "n_evaluations": 10560,
+            "pred_dual_frac": 0.613,
+            "decision_accuracy_pct": 89.669,
+            "mean_tpot_regret_pct": 1.0468,
+            "p95_tpot_regret_pct": 8.7701,
+            "max_tpot_regret_pct": 51.3893,
+            "corner_mean_regret_pct": 1.2587,
+            "mc_mean_regret_pct": 0.979
+          },
+          {
+            "noise_pct": 40.0,
+            "n_param_variants": 66,
+            "n_evaluations": 10560,
+            "pred_dual_frac": 0.6197,
+            "decision_accuracy_pct": 87.955,
+            "mean_tpot_regret_pct": 1.6367,
+            "p95_tpot_regret_pct": 10.2387,
+            "max_tpot_regret_pct": 82.3585,
+            "corner_mean_regret_pct": 2.8734,
+            "mc_mean_regret_pct": 1.241
+          }
+        ]
+      },
+      "eval_focused_20_40": {
+        "n_paired_points": 80,
+        "n_eval_tuples": 160,
+        "l_rem_values": [
+          64,
+          256
+        ],
+        "scale_promo_by_batch": true,
+        "b_w": 4,
+        "oracle_dual_frac": 0.6562,
+        "straddles_crossover": true,
+        "noise_sweep": [
+          {
+            "noise_pct": 20.0,
+            "n_param_variants": 66,
+            "n_evaluations": 10560,
+            "pred_dual_frac": 0.6202,
+            "decision_accuracy_pct": 89.725,
+            "mean_tpot_regret_pct": 1.0365,
+            "p95_tpot_regret_pct": 8.7701,
+            "max_tpot_regret_pct": 51.3893,
+            "corner_mean_regret_pct": 1.2587,
+            "mc_mean_regret_pct": 0.9654
+          },
+          {
+            "noise_pct": 40.0,
+            "n_param_variants": 66,
+            "n_evaluations": 10560,
+            "pred_dual_frac": 0.5967,
+            "decision_accuracy_pct": 87.661,
+            "mean_tpot_regret_pct": 1.7742,
+            "p95_tpot_regret_pct": 13.0147,
+            "max_tpot_regret_pct": 82.3585,
+            "corner_mean_regret_pct": 2.8734,
+            "mc_mean_regret_pct": 1.4225
+          }
+        ]
+      }
+    },
+    "l4": {
+      "gpu_name": "NVIDIA L4",
+      "status": "collected",
+      "source_path": "results/round5/l4_gate/a3/r5_a3_records.jsonl",
+      "n_paired_points": 42,
+      "n_eval_tuples": 84,
+      "hw_params": {
+        "gpu_name": "NVIDIA L4",
+        "bw_hbm_gbs": 261.7973,
+        "bw_l2_gbs": 1047.1893,
+        "rho_l2": 0.94213,
+        "t_launch_ms": 0.054374,
+        "t_promo_intercept_ms": 24.5,
+        "t_promo_slope_ms_per_chunk": 6.82,
+        "t_promo": [
+          24.5,
+          6.82
+        ],
+        "seed_promo_latency_ms": 31.32
+      },
+      "old_unscaled_oracle_dual_frac": 0.7976,
+      "oracle_dual_frac": 0.9167,
+      "straddles_crossover": false,
+      "eval_full": {
+        "n_paired_points": 42,
+        "n_eval_tuples": 84,
+        "l_rem_values": [
+          64,
+          256
+        ],
+        "scale_promo_by_batch": true,
+        "b_w": 4,
+        "oracle_dual_frac": 0.9167,
+        "straddles_crossover": false,
+        "noise_sweep": [
+          {
+            "noise_pct": 0.0,
+            "n_param_variants": 1,
+            "n_evaluations": 84,
+            "pred_dual_frac": 0.9167,
+            "decision_accuracy_pct": 100.0,
+            "mean_tpot_regret_pct": 0.0,
+            "p95_tpot_regret_pct": 0.0,
+            "max_tpot_regret_pct": 0.0,
+            "corner_mean_regret_pct": 0.0,
+            "mc_mean_regret_pct": 0.0
+          },
+          {
+            "noise_pct": 5.0,
+            "n_param_variants": 66,
+            "n_evaluations": 5544,
+            "pred_dual_frac": 0.9199,
+            "decision_accuracy_pct": 99.675,
+            "mean_tpot_regret_pct": 0.0048,
+            "p95_tpot_regret_pct": 0.0,
+            "max_tpot_regret_pct": 1.4937,
+            "corner_mean_regret_pct": 0.0089,
+            "mc_mean_regret_pct": 0.0036
+          },
+          {
+            "noise_pct": 10.0,
+            "n_param_variants": 66,
+            "n_evaluations": 5544,
+            "pred_dual_frac": 0.9217,
+            "decision_accuracy_pct": 99.495,
+            "mean_tpot_regret_pct": 0.0075,
+            "p95_tpot_regret_pct": 0.0,
+            "max_tpot_regret_pct": 1.4937,
+            "corner_mean_regret_pct": 0.0089,
+            "mc_mean_regret_pct": 0.0071
+          },
+          {
+            "noise_pct": 20.0,
+            "n_param_variants": 66,
+            "n_evaluations": 5544,
+            "pred_dual_frac": 0.9172,
+            "decision_accuracy_pct": 99.008,
+            "mean_tpot_regret_pct": 0.0189,
+            "p95_tpot_regret_pct": 0.0,
+            "max_tpot_regret_pct": 3.6866,
+            "corner_mean_regret_pct": 0.0408,
+            "mc_mean_regret_pct": 0.0119
+          },
+          {
+            "noise_pct": 40.0,
+            "n_param_variants": 66,
+            "n_evaluations": 5544,
+            "pred_dual_frac": 0.9161,
+            "decision_accuracy_pct": 97.673,
+            "mean_tpot_regret_pct": 0.2268,
+            "p95_tpot_regret_pct": 0.0,
+            "max_tpot_regret_pct": 47.4583,
+            "corner_mean_regret_pct": 0.5965,
+            "mc_mean_regret_pct": 0.1085
+          }
+        ]
+      },
+      "eval_focused_20_40": {
+        "n_paired_points": 42,
+        "n_eval_tuples": 84,
+        "l_rem_values": [
+          64,
+          256
+        ],
+        "scale_promo_by_batch": true,
+        "b_w": 4,
+        "oracle_dual_frac": 0.9167,
+        "straddles_crossover": false,
+        "noise_sweep": [
+          {
+            "noise_pct": 20.0,
+            "n_param_variants": 66,
+            "n_evaluations": 5544,
+            "pred_dual_frac": 0.9163,
+            "decision_accuracy_pct": 98.99,
+            "mean_tpot_regret_pct": 0.0197,
+            "p95_tpot_regret_pct": 0.0,
+            "max_tpot_regret_pct": 3.6866,
+            "corner_mean_regret_pct": 0.0408,
+            "mc_mean_regret_pct": 0.0129
+          },
+          {
+            "noise_pct": 40.0,
+            "n_param_variants": 66,
+            "n_evaluations": 5544,
+            "pred_dual_frac": 0.9165,
+            "decision_accuracy_pct": 97.745,
+            "mean_tpot_regret_pct": 0.2438,
+            "p95_tpot_regret_pct": 0.0,
+            "max_tpot_regret_pct": 47.4583,
+            "corner_mean_regret_pct": 0.5965,
+            "mc_mean_regret_pct": 0.131
+          }
+        ]
+      },
+      "l4_archived_l_rem_32_128": {
+        "old_unscaled_oracle_dual_frac": 0.869,
+        "oracle_dual_frac": 1.0,
+        "eval_full": {
+          "n_paired_points": 42,
+          "n_eval_tuples": 84,
+          "l_rem_values": [
+            32,
+            128
+          ],
+          "scale_promo_by_batch": true,
+          "b_w": 4,
+          "oracle_dual_frac": 1.0,
+          "straddles_crossover": false,
+          "noise_sweep": [
+            {
+              "noise_pct": 0.0,
+              "n_param_variants": 1,
+              "n_evaluations": 84,
+              "pred_dual_frac": 1.0,
+              "decision_accuracy_pct": 100.0,
+              "mean_tpot_regret_pct": 0.0,
+              "p95_tpot_regret_pct": 0.0,
+              "max_tpot_regret_pct": 0.0,
+              "corner_mean_regret_pct": 0.0,
+              "mc_mean_regret_pct": 0.0
+            },
+            {
+              "noise_pct": 5.0,
+              "n_param_variants": 66,
+              "n_evaluations": 5544,
+              "pred_dual_frac": 1.0,
+              "decision_accuracy_pct": 100.0,
+              "mean_tpot_regret_pct": 0.0,
+              "p95_tpot_regret_pct": 0.0,
+              "max_tpot_regret_pct": 0.0,
+              "corner_mean_regret_pct": 0.0,
+              "mc_mean_regret_pct": 0.0
+            },
+            {
+              "noise_pct": 10.0,
+              "n_param_variants": 66,
+              "n_evaluations": 5544,
+              "pred_dual_frac": 1.0,
+              "decision_accuracy_pct": 100.0,
+              "mean_tpot_regret_pct": 0.0,
+              "p95_tpot_regret_pct": 0.0,
+              "max_tpot_regret_pct": 0.0,
+              "corner_mean_regret_pct": 0.0,
+              "mc_mean_regret_pct": 0.0
+            },
+            {
+              "noise_pct": 20.0,
+              "n_param_variants": 66,
+              "n_evaluations": 5544,
+              "pred_dual_frac": 0.993,
+              "decision_accuracy_pct": 99.297,
+              "mean_tpot_regret_pct": 0.0418,
+              "p95_tpot_regret_pct": 0.0,
+              "max_tpot_regret_pct": 8.6566,
+              "corner_mean_regret_pct": 0.1141,
+              "mc_mean_regret_pct": 0.0186
+            },
+            {
+              "noise_pct": 40.0,
+              "n_param_variants": 66,
+              "n_evaluations": 5544,
+              "pred_dual_frac": 0.9802,
+              "decision_accuracy_pct": 98.016,
+              "mean_tpot_regret_pct": 0.1569,
+              "p95_tpot_regret_pct": 0.0,
+              "max_tpot_regret_pct": 15.1445,
+              "corner_mean_regret_pct": 0.3184,
+              "mc_mean_regret_pct": 0.1052
+            }
+          ]
+        }
+      }
+    }
+  }
+}

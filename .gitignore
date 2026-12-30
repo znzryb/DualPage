@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+artifact/hf_cache/
+artifact/outputs/
+outputs/
+paper/figures/
+.env
+/traces/

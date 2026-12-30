@@ -1,0 +1,18 @@
+{
+  "gpu_name": "NVIDIA L4",
+  "sm_count": 58,
+  "vram_gb": 22.034,
+  "compute_capability": "8.9",
+  "torch_version": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "triton_version": "3.8.0",
+  "transformers_version": "5.24.1",
+  "timestamp_utc": "2026-12-23T02:45:26Z",
+  "git_commit": "2d81e15",
+  "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "uv_path": "/usr/local/bin/uv",
+  "disk_free_gb": 235.57,
+  "payload_size_bytes": 182924,
+  "init_elapsed_s": 8.88,
+  "nvidia_smi": "NVIDIA L4, 580.82.07, 23034 MiB, 22564 MiB"
+}

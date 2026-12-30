@@ -1,0 +1,47 @@
+# DualPage Artifact Evaluation — Python Dependencies
+#
+# PyTorch & Triton are installed separately in Dockerfile (CPU wheel for
+# `--target cpu-verify`, CUDA 13.0 wheel `torch==2.14.1+cu130` & `triton==3.8.0`
+# for `--target gpu-runtime`) to prevent CPU/CUDA index conflicts.
+#
+# Exact reference versions captured from Round 1–4 `env_info.json` &
+# `run_metadata` across Tesla T4 (SM 7.5), NVIDIA L4 (SM 8.9),
+# A100-SXM4-40GB (SM 8.0), and RTX PRO 6000 Blackwell G4 (SM 12.0):
+#   Python:       3.13.18 (GPU runs) / 3.12.16 (CPU verification VM)
+#   PyTorch:      2.14.1+cu130 (2.14.0+cu130 on R4 A100 hw_model)
+#   CUDA / nvcc:  13.0 (V13.0.88), NVIDIA Driver 580.82.07
+#   Triton:       3.8.0
+#   Transformers: 5.24.1 (5.27.1 verified on CPU VM)
+#   Safetensors:  0.8.0
+#   Einops:       0.8.2
+
+# Core model loading & inference utilities
+transformers>=5.24.0,<6.0.0
+safetensors>=0.8.0,<1.0.0
+einops>=0.8.2,<1.0.0
+accelerate>=1.0.0,<2.0.0
+huggingface-hub>=1.31.0,<3.0.0
+datasets>=3.0.0,<6.0.0
+
+# Numerical analysis, statistical tests & publication plotting
+numpy>=2.0.0,<3.0.0
+scipy>=1.14.0,<2.0.0
+matplotlib>=3.9.0,<4.0.0
+
+# Hardware telemetry (NVML; `nvidia-ml-py` supplies the `pynvml` module)
+nvidia-ml-py>=12.560.0
+
+# Verification & test suite
+pytest>=8.0.0,<10.0.0
+PyYAML>=6.0.0,<7.0.0
+
+# ---------------------------------------------------------------------------
+# Optional Upstream Baselines (install in isolated venvs to avoid ABI/CUDA conflicts):
+#   - Round 4 vLLM static calibration (A100 SM 8.0):
+#       pip install "vllm==0.36.0"
+#       (Note: prebuilt vllm 0.36.0 wheels hit cudaErrorUnsupportedPtxVersion
+#        on Blackwell SM 12.0; handled fail-closed as `not_collected`.)
+#   - Round 3 live upstream LinesHogan/pLLM v0.6.0 head-to-head:
+#       Auto-provisioned in an isolated venv by `experiments/r3_pllm_head2head.py`
+#       using `vllm==0.32.0` + `LinesHogan/pLLM` v0.6.0.
+# ---------------------------------------------------------------------------

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-22T01:38:58Z",
+  "git_commit": "f75e01b",
+  "gpu_name": "NVIDIA L4",
+  "vram_gb": 22.034,
+  "vram_bytes": 23659151360,
+  "compute_capability": "8.9",
+  "multi_processor_count": 58,
+  "python_version": "3.13.18",
+  "torch_version": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "triton_version": "3.8.0",
+  "transformers_version": "5.24.1",
+  "safetensors_version": "0.8.0",
+  "einops_version": "0.8.2",
+  "installed_missing": []
+}
