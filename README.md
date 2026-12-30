@@ -39,8 +39,8 @@ computed from the supplied records.
 The archive preserves benchmark measurements and source fingerprints. Machine
 names and local paths have been removed. The B1 replay files contain trials
 with synthetic input IDs, generated output token IDs and timing samples.
-No original production traces,
-request logs, model weights or full generation archives are included. The run
+The archive omits original production traces, request logs, model weights and
+full generation archives. The run
 summaries alone cannot establish per-request SLO attainment, reconstruct the
 historical Git trees or replace a fresh GPU run.
 
@@ -65,10 +65,20 @@ python3 -m pip install -r artifact/requirements-cpu.txt
 bash artifact/reproduce_all.sh --tier0-cpu --skip-figures
 ```
 
-The driver runs the tests and archive checks. Five regression probes have
+The driver runs pytest first and stops on failure. Five regression probes have
 strict expected-failure markers. Reports go to `artifact/outputs/tier0-cpu/`.
+
+**Known CPU test failures.** On Linux x86-64 with AVX-512, Python 3.12 and
+PyTorch 2.14.1+cpu, two FP32 comparisons in
+`tests/test_subpage_and_precision.py::test_adversarial_mid_chunk_fork_subpage_isolation`
+exceeded the original tolerances (`atol=rtol=1e-4`). At fork positions 5 and 6,
+one of 32 values differed from the sequential reference by 0.001201 and
+0.001397, respectively. Both failures remain visible in pytest. Run the
+[offline checks](#check-the-published-results-offline) independently to
+verify archived results even if the CPU suite stops early.
+
 Omit `--skip-figures` to render the supported paper plots and round 4
-diagnostics. To draw plots separately, use the following commands.
+diagnostics after the tests pass. To draw plots separately, run the following.
 
 ```bash
 python3 paper/scripts/gen_paper_figures.py --paper-only --paper-dir outputs/plots \
