@@ -1,10 +1,11 @@
 # DualPage
 
+**Paper (English preprint):** [DualPage: Dual-Representation Fast-Weight Paging and L2-Aware Kernels for High-Concurrency Test-Time Training LLM Serving (PDF)](paper/DualPage_arXiv.pdf)
+
 DualPage shares read-only fast weights across requests with a common prefix and
-stores divergent updates in separate pages. This snapshot contains the serving
-engine, Triton kernels, tests, experiment drivers and selected measurements for
-*DualPage: Dual-Representation Fast-Weight Paging and L2-Aware Kernels for
-High-Concurrency Test-Time Training LLM Serving*.
+stores divergent updates in separate pages. This snapshot contains the English
+preprint ([`paper/DualPage_arXiv.pdf`](paper/DualPage_arXiv.pdf)), serving
+engine, Triton kernels, tests, experiment drivers and selected measurements.
 
 ## Check the published results offline
 
@@ -138,5 +139,6 @@ written by the runner. Use `--resume` with the runner to continue a partial run.
 
 The original DualPage code, including the serving engine, Triton kernels, tests
 and experiment scripts, is licensed under the [Apache License 2.0](LICENSE).
-This license does not cover the paper or benchmark data. Third-party software,
-model weights and workload traces remain subject to their respective terms.
+This license does not cover the [paper](paper/DualPage_arXiv.pdf) or benchmark
+data. Third-party software, model weights and workload traces remain subject to
+their respective terms.
