@@ -68,6 +68,9 @@ C_STATIC   = "#222222"  # Ref. Bound / Base Model (No TTT UPD) - Charcoal
 C_PURPLE   = "#CC79A7"  # Secondary accent
 C_RED      = "#CC3311"  # OOM / SLO / HBM ceiling alert ONLY
 
+BF16_LABEL = "BF16 (Precision-Relaxed Baseline)"
+COW_RW_LABEL = f"CoW-RW-TTT {BF16_LABEL}"
+
 GPU_STYLE = {
     "l4_gate": {"short": "L4 (Ada)", "tag": "L4", "color": "#56B4E9", "marker": "^", "hatch": "..."},
     "a100":    {"short": "A100 (Ampere)", "tag": "A100", "color": "#0072B2", "marker": "s", "hatch": "\\\\"},
@@ -1099,7 +1102,7 @@ def gen_fig07_upstream_pllm_and_vllm(out_dir: Path, manifest: List[Dict[str, Any
     bks_a = [
         ("dp_ca_skirental",    "DualPage (Ours)",              C_DP,       "///"),
         ("cow_pllm_fp32",      "CoW-pLLM FP32",                C_COW_PLLM, "..."),
-        ("cow_rw_ttt_bf16",    "CoW-RW-TTT BF16 (Lossy Ref.)", C_COW_RW,   "\\\\"),
+        ("cow_rw_ttt_bf16",    COW_RW_LABEL,                  C_COW_RW,   "\\\\"),
         ("upstream_pllm_fp32", "pLLM v0.6.0",                  C_PLLM,     ""),
     ]
     # Fail-closed weight-hash & revision lock across all local RTX B=32 regimes (incl. 5-backend disjoint 8K backfill)
@@ -1389,7 +1392,7 @@ def gen_fig08_slo_goodput_and_serving(out_dir: Path, manifest: List[Dict[str, An
     core_styles = [
         ("dp_ca_skirental", "DualPage (Ours)",              C_DP,       "o", "-",  1.75, 1.00),
         ("cow_pllm_fp32",   "CoW-pLLM FP32",                C_COW_PLLM, "s", "-",  1.35, 0.95),
-        ("cow_rw_ttt_bf16", "CoW-RW-TTT BF16 (Lossy Ref.)", C_COW_RW,   "^", "--", 1.10, 0.80),
+        ("cow_rw_ttt_bf16", COW_RW_LABEL,                  C_COW_RW,   "^", "--", 1.10, 0.80),
     ]
 
     # ------------------------------------------------------------------
@@ -2324,7 +2327,7 @@ def gen_fig_app_nvml_vllm_and_slo(out_dir: Path, manifest: List[Dict[str, Any]])
         ("dp_ca_skirental",    "DualPage",          C_DP,       "///"),
         ("dualpage_autopromo", "w/o Ctrl (Abl.)",   C_DP_ALT,   "\\\\"),
         ("cow_pllm_fp32",      "CoW-pLLM FP32",     C_COW_PLLM, "..."),
-        ("cow_rw_ttt_bf16",    "BF16 (Lossy Ref.)", C_COW_RW,   ""),
+        ("cow_rw_ttt_bf16",    BF16_LABEL,          C_COW_RW,   ""),
     ]
     x2 = np.arange(len(b4_gpus)); w2 = 0.19
     for bi, (bk, lbl, col, ht) in enumerate(b4_bks):
@@ -2350,7 +2353,7 @@ def gen_fig_app_nvml_vllm_and_slo(out_dir: Path, manifest: List[Dict[str, Any]])
     ax2.set_ylim(0, 6.25)
     ax2.set_yticks([0, 1, 2, 3, 4, 5])
     ax2.set_title("(b) Isolated NVML Energy", pad=4, fontsize=7.0)
-    ax2.legend(loc="upper center", bbox_to_anchor=(0.50, 0.80), ncol=2, fontsize=4.25, columnspacing=0.42, handlelength=0.95)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.50, 0.80), ncol=2, fontsize=4.25, columnspacing=1.0, handlelength=0.95)
     clean_ax(ax2)
 
     # (c) A100 Tree-Agent-Divergent True E2E ITL SLO2 Sweep (paired s=42 + 3-seed q=0.50, 0.75 mean±SD)
@@ -2359,7 +2362,7 @@ def gen_fig_app_nvml_vllm_and_slo(out_dir: Path, manifest: List[Dict[str, Any]])
         ("dp_ca_skirental",    "DualPage",          C_DP,       "o", "-"),
         ("dualpage_autopromo", "w/o Ctrl (Abl.)",   C_DP_ALT,   "D", "--"),
         ("cow_pllm_fp32",      "CoW-pLLM FP32",     C_COW_PLLM, "s", "-"),
-        ("cow_rw_ttt_bf16",    "BF16 (Lossy Ref.)", C_COW_RW,   "^", ":"),
+        ("cow_rw_ttt_bf16",    BF16_LABEL,          C_COW_RW,   "^", ":"),
     ]
     a1_policies = [s[0] for s in a1_styles]
     a1_ta_s42 = [r for r in a1_ta if r.get("seed") == 42]
@@ -2428,7 +2431,7 @@ def gen_fig_app_nvml_vllm_and_slo(out_dir: Path, manifest: List[Dict[str, Any]])
     ax3.set_xlim(0.32, 4.20)
     ax3.set_ylim(-4, 108)
     ax3.set_title("(c) Synthetic Tree-Agent (A100 40 GB)", pad=4, fontsize=6.9)
-    ax3.legend(loc="center right", bbox_to_anchor=(0.98, 0.34), fontsize=4.35, handlelength=1.1)
+    ax3.legend(loc="center right", bbox_to_anchor=(0.99, 0.50), fontsize=4.35, handlelength=1.1)
     clean_ax(ax3)
 
     save_dual(fig, out_dir, "fig_app_nvml_vllm_and_slo", manifest, [s_vllm, s_b4_a, s_b4_g, s_b2_a, s_b2_a_ms],
@@ -2447,7 +2450,7 @@ def gen_fig_app_r7_a100_real_traces(out_dir: Path, manifest: List[Dict[str, Any]
     core_styles = [
         ("dp_ca_skirental", "DualPage (Ours)",              C_DP,       "o", "-",  1.75, 1.00),
         ("cow_pllm_fp32",   "CoW-pLLM FP32",                C_COW_PLLM, "s", "-",  1.35, 0.95),
-        ("cow_rw_ttt_bf16", "CoW-RW-TTT BF16 (Lossy Ref.)", C_COW_RW,   "^", "--", 1.10, 0.80),
+        ("cow_rw_ttt_bf16", COW_RW_LABEL,                  C_COW_RW,   "^", "--", 1.10, 0.80),
     ]
 
     # (a) Mooncake FAST'25 Tool-Agent on A100-40GB (ITL-SLO <=100ms, 3-slice knee 0.65 QPS)
